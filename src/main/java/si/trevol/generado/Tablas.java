@@ -7,8 +7,8 @@ import java.util.Map;
 public final class Tablas {
     private Tablas() {}
 
-    public static final String VERSION = "0.6.0";
-    public static final String API_VERSION = "2026-11-18";
+    public static final String VERSION = "0.7.0";
+    public static final String API_VERSION = "2026-11-28";
 
     /** Una operación de la API. reintento: «seguro» (GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez) o «solo_429». binario: «pdf», «xml», «zip», «csv» (los reportes: CSV o Excel), «png» (el logo de la empresa) o null. */
     public static final class Operacion {

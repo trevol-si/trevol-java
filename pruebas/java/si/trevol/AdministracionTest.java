@@ -170,7 +170,7 @@ class AdministracionTest {
             assertEquals("Bearer " + TVA_TEST, c.get("Authorization"));
             assertEquals(EMPRESA, c.get(EMPRESA_CAB));
             assertEquals("test", c.get(ENTORNO_CAB));
-            assertEquals("2026-11-18", c.get("Trevol-Version"));
+            assertEquals("2026-11-28", c.get("Trevol-Version"));
             assertEquals(1, c.values(EMPRESA_CAB).size());
         }
         try (Banco b = new Banco(TVA_LIVE, x -> x.company(EMPRESA), Banco.json(201, Banco.DOCUMENTO))) {
