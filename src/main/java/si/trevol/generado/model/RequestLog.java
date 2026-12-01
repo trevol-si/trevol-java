@@ -311,7 +311,7 @@ public class RequestLog {
   }
 
   /**
-   * Valores conocidos: &#x60;2026-10-21&#x60;, &#x60;2026-10-22&#x60;, &#x60;2026-11-18&#x60;, &#x60;2026-11-28&#x60;.
+   * Valores conocidos: &#x60;2026-10-22&#x60;, &#x60;2026-11-18&#x60;, &#x60;2026-11-28&#x60;.
    * @return apiVersion
    */
   @javax.annotation.Nullable

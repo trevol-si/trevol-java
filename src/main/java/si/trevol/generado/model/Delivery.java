@@ -49,7 +49,7 @@ import java.util.Set;
 import si.trevol.generado.JSON;
 
 /**
- * Con la versión 2026-10-22, el PDF, el ZIP y el correo se hacen en segundo plano después del 201: casi siempre llegan &#x60;pending&#x60; y se completan en segundos (GET o el evento &#x60;….delivered&#x60;). Si pides …/pdf o …/zip antes, se generan al momento. Con la 2026-10-21 se hacen antes del 201, como en la fase 1.
+ * El PDF, el ZIP y el correo se hacen en segundo plano después del 201: casi siempre llegan &#x60;pending&#x60; y se completan en segundos (GET o el evento &#x60;….delivered&#x60;). Si pides …/pdf o …/zip antes, se generan al momento.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Delivery {

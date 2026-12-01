@@ -293,7 +293,7 @@ public class Payroll {
   }
 
   /**
-   * &#x60;validating&#x60;: el set de pruebas de la DIAN (habilitación) recibió la nómina y todavía la valida; no es un error, responde 202 en las dos versiones y Trevol solo consulta (nunca reenvía). &#x60;processing&#x60;: solo en la versión 2026-10-22, la DIAN no contestó y Trevol sigue resolviendo el documento. Valores conocidos: &#x60;pending&#x60;, &#x60;sending&#x60;, &#x60;validating&#x60;, &#x60;accepted&#x60;, &#x60;rejected&#x60;, &#x60;error&#x60;, &#x60;processing&#x60;.
+   * &#x60;validating&#x60;: el set de pruebas de la DIAN (habilitación) recibió la nómina y todavía la valida; no es un error, responde 202 y Trevol solo consulta (nunca reenvía). &#x60;processing&#x60;: la DIAN no contestó y Trevol sigue resolviendo el documento. Valores conocidos: &#x60;pending&#x60;, &#x60;sending&#x60;, &#x60;validating&#x60;, &#x60;accepted&#x60;, &#x60;rejected&#x60;, &#x60;error&#x60;, &#x60;processing&#x60;.
    * @return status
    */
   @javax.annotation.Nullable

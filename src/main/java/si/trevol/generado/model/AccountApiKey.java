@@ -303,7 +303,7 @@ public class AccountApiKey {
   }
 
   /**
-   * Valores conocidos: &#x60;2026-10-21&#x60;, &#x60;2026-10-22&#x60;, &#x60;2026-11-18&#x60;, &#x60;2026-11-28&#x60;.
+   * La versión de la API de la llave; null si no tiene o si la suya se retiró. Valores conocidos: &#x60;2026-10-22&#x60;, &#x60;2026-11-18&#x60;, &#x60;2026-11-28&#x60;.
    * @return apiVersion
    */
   @javax.annotation.Nullable

@@ -312,7 +312,7 @@ public class EquivalentDocument {
   }
 
   /**
-   * &#x60;processing&#x60; solo en la versión 2026-10-22: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). En 2026-10-21 ese documento se ve como &#x60;error&#x60;. &#x60;validating&#x60;: el set de pruebas de la DIAN (habilitación) recibió el documento y todavía lo valida; no es un error, responde 202 en las dos versiones y Trevol solo consulta (nunca reenvía). Valores conocidos: &#x60;pending&#x60;, &#x60;sending&#x60;, &#x60;accepted&#x60;, &#x60;rejected&#x60;, &#x60;error&#x60;, &#x60;contingency&#x60;, &#x60;processing&#x60;, &#x60;validating&#x60;.
+   * &#x60;processing&#x60;: la DIAN no confirmó y Trevol sigue resolviendo el documento (el resultado llega por GET y por webhook; no crees otro documento para la misma venta). &#x60;validating&#x60;: el set de pruebas de la DIAN (habilitación) recibió el documento y todavía lo valida; no es un error, responde 202 y Trevol solo consulta (nunca reenvía). Valores conocidos: &#x60;pending&#x60;, &#x60;sending&#x60;, &#x60;accepted&#x60;, &#x60;rejected&#x60;, &#x60;error&#x60;, &#x60;contingency&#x60;, &#x60;processing&#x60;, &#x60;validating&#x60;.
    * @return status
    */
   @javax.annotation.Nullable

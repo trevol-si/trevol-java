@@ -232,7 +232,7 @@ public class AccountRadianEvent {
   }
 
   /**
-   * &#x60;validating&#x60;: la DIAN respondió 98 («en proceso de validación»); no es un error, responde 202 en las dos versiones y Trevol solo consulta (el 98 significa «no reenvíes»). &#x60;processing&#x60;: solo en la 2026-10-22, un envío en duda o el evento anterior que aún no aparece: Trevol lo sigue resolviendo. &#x60;error&#x60; incluye el envío en duda de la 2026-10-21. Valores conocidos: &#x60;pending&#x60;, &#x60;sending&#x60;, &#x60;validating&#x60;, &#x60;accepted&#x60;, &#x60;rejected&#x60;, &#x60;error&#x60;, &#x60;processing&#x60;.
+   * &#x60;validating&#x60;: la DIAN respondió 98 («en proceso de validación»); no es un error, responde 202 y Trevol solo consulta (el 98 significa «no reenvíes»). &#x60;processing&#x60;: un envío en duda o el evento anterior que aún no aparece: Trevol lo sigue resolviendo. Valores conocidos: &#x60;pending&#x60;, &#x60;sending&#x60;, &#x60;validating&#x60;, &#x60;accepted&#x60;, &#x60;rejected&#x60;, &#x60;error&#x60;, &#x60;processing&#x60;.
    * @return status
    */
   @javax.annotation.Nullable
