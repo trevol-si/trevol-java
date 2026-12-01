@@ -31,11 +31,15 @@ import si.trevol.generado.model.Document;
 import si.trevol.generado.model.EmailResend;
 import si.trevol.generado.model.EmailResendRequest;
 import java.io.File;
+import si.trevol.generado.model.InvoiceCreditNoteInput;
 import si.trevol.generado.model.InvoiceInput;
 import si.trevol.generado.model.InvoiceList;
+import si.trevol.generado.model.InvoiceVoidInput;
 import si.trevol.generado.model.Preview;
 import si.trevol.generado.model.Problem;
+import si.trevol.generado.model.RadianEvent;
 import si.trevol.generado.model.TacitAcceptance;
+import si.trevol.generado.model.TacitAcceptanceInput;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -178,7 +182,7 @@ public class InvoicesApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcorrectInvoiceRequest
          */
         public APIcorrectInvoiceRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -370,7 +374,7 @@ public class InvoicesApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcreateInvoiceRequest
          */
         public APIcreateInvoiceRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -472,7 +476,7 @@ public class InvoicesApi {
 
     /**
      * Emitir una factura
-     * Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+     * Valida, numera, firma y envía una factura a la DIAN. Además de la factura nacional acepta la exportación (&#x60;document_type: \&quot;02\&quot;&#x60;), la moneda extranjera (&#x60;currency&#x60;), los términos de entrega (&#x60;delivery_terms&#x60;), el AIU, los mandatos, el transporte de carga, los notarios, las divisas y el sector salud (&#x60;operation_type&#x60;). El envío físico de la mercancía va en &#x60;shipment&#x60; (no en &#x60;delivery&#x60;: ese es el estado del PDF, el ZIP y el correo en la respuesta). Las notas crédito y débito no admiten estos campos.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
      * @param invoiceInput  (required)
      * @return APIcreateInvoiceRequest
      * @http.response.details
@@ -491,6 +495,456 @@ public class InvoicesApi {
      */
     public APIcreateInvoiceRequest createInvoice(@javax.annotation.Nonnull InvoiceInput invoiceInput) {
         return new APIcreateInvoiceRequest(invoiceInput);
+    }
+    private okhttp3.Call createInvoiceCreditNoteCall(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InvoiceCreditNoteInput invoiceCreditNoteInput, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = invoiceCreditNoteInput;
+
+        // create path and map variables
+        String localVarPath = "/invoices/{id}/credit_notes"
+            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json",
+            "application/problem+json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "llave" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createInvoiceCreditNoteValidateBeforeCall(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InvoiceCreditNoteInput invoiceCreditNoteInput, @javax.annotation.Nullable String idempotencyKey, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createInvoiceCreditNote(Async)");
+        }
+
+        // verify the required parameter 'invoiceCreditNoteInput' is set
+        if (invoiceCreditNoteInput == null) {
+            throw new ApiException("Missing the required parameter 'invoiceCreditNoteInput' when calling createInvoiceCreditNote(Async)");
+        }
+
+        return createInvoiceCreditNoteCall(id, invoiceCreditNoteInput, idempotencyKey, _callback);
+
+    }
+
+
+    private ApiResponse<Document> createInvoiceCreditNoteWithHttpInfo(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InvoiceCreditNoteInput invoiceCreditNoteInput, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+        okhttp3.Call localVarCall = createInvoiceCreditNoteValidateBeforeCall(id, invoiceCreditNoteInput, idempotencyKey, null);
+        Type localVarReturnType = new TypeToken<Document>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createInvoiceCreditNoteAsync(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InvoiceCreditNoteInput invoiceCreditNoteInput, @javax.annotation.Nullable String idempotencyKey, final ApiCallback<Document> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createInvoiceCreditNoteValidateBeforeCall(id, invoiceCreditNoteInput, idempotencyKey, _callback);
+        Type localVarReturnType = new TypeToken<Document>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateInvoiceCreditNoteRequest {
+        @javax.annotation.Nonnull
+        private final String id;
+        @javax.annotation.Nonnull
+        private final InvoiceCreditNoteInput invoiceCreditNoteInput;
+        @javax.annotation.Nullable
+        private String idempotencyKey;
+
+        private APIcreateInvoiceCreditNoteRequest(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InvoiceCreditNoteInput invoiceCreditNoteInput) {
+            this.id = id;
+            this.invoiceCreditNoteInput = invoiceCreditNoteInput;
+        }
+
+        /**
+         * Set idempotencyKey
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
+         * @return APIcreateInvoiceCreditNoteRequest
+         */
+        public APIcreateInvoiceCreditNoteRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
+            this.idempotencyKey = idempotencyKey;
+            return this;
+        }
+
+        /**
+         * Build call for createInvoiceCreditNote
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInvoiceCreditNoteCall(id, invoiceCreditNoteInput, idempotencyKey, _callback);
+        }
+
+        /**
+         * Execute createInvoiceCreditNote request
+         * @return Document
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public Document execute() throws ApiException {
+            ApiResponse<Document> localVarResp = createInvoiceCreditNoteWithHttpInfo(id, invoiceCreditNoteInput, idempotencyKey);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInvoiceCreditNote request with HTTP info returned
+         * @return ApiResponse&lt;Document&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public ApiResponse<Document> executeWithHttpInfo() throws ApiException {
+            return createInvoiceCreditNoteWithHttpInfo(id, invoiceCreditNoteInput, idempotencyKey);
+        }
+
+        /**
+         * Execute createInvoiceCreditNote request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Document> _callback) throws ApiException {
+            return createInvoiceCreditNoteAsync(id, invoiceCreditNoteInput, idempotencyKey, _callback);
+        }
+    }
+
+    /**
+     * Devolver parte de una factura (nota crédito)
+     * Arma la nota crédito desde la factura validada: el cliente, la referencia y el pago salen de ella. Manda las líneas que se devuelven (&#x60;lines&#x60;, con la cantidad si es parcial) o tus propias &#x60;items&#x60;; sin ninguno, toda la factura. Responde como &#x60;POST /v1/credit_notes&#x60; (es esa operación). 409 &#x60;invalid_state&#x60; si la factura no está &#x60;accepted&#x60;; 422 si la nota pasa del saldo de la factura.
+     * @param id El id de la factura (&#x60;inv_…&#x60;). (required)
+     * @param invoiceCreditNoteInput  (required)
+     * @return APIcreateInvoiceCreditNoteRequest
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 202 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+     </table>
+     */
+    public APIcreateInvoiceCreditNoteRequest createInvoiceCreditNote(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull InvoiceCreditNoteInput invoiceCreditNoteInput) {
+        return new APIcreateInvoiceCreditNoteRequest(id, invoiceCreditNoteInput);
+    }
+    private okhttp3.Call createInvoiceTacitAcceptanceCall(@javax.annotation.Nonnull String id, @javax.annotation.Nullable String idempotencyKey, @javax.annotation.Nullable TacitAcceptanceInput tacitAcceptanceInput, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = tacitAcceptanceInput;
+
+        // create path and map variables
+        String localVarPath = "/invoices/{id}/tacit_acceptance"
+            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json",
+            "application/problem+json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "llave" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createInvoiceTacitAcceptanceValidateBeforeCall(@javax.annotation.Nonnull String id, @javax.annotation.Nullable String idempotencyKey, @javax.annotation.Nullable TacitAcceptanceInput tacitAcceptanceInput, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling createInvoiceTacitAcceptance(Async)");
+        }
+
+        return createInvoiceTacitAcceptanceCall(id, idempotencyKey, tacitAcceptanceInput, _callback);
+
+    }
+
+
+    private ApiResponse<RadianEvent> createInvoiceTacitAcceptanceWithHttpInfo(@javax.annotation.Nonnull String id, @javax.annotation.Nullable String idempotencyKey, @javax.annotation.Nullable TacitAcceptanceInput tacitAcceptanceInput) throws ApiException {
+        okhttp3.Call localVarCall = createInvoiceTacitAcceptanceValidateBeforeCall(id, idempotencyKey, tacitAcceptanceInput, null);
+        Type localVarReturnType = new TypeToken<RadianEvent>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createInvoiceTacitAcceptanceAsync(@javax.annotation.Nonnull String id, @javax.annotation.Nullable String idempotencyKey, @javax.annotation.Nullable TacitAcceptanceInput tacitAcceptanceInput, final ApiCallback<RadianEvent> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createInvoiceTacitAcceptanceValidateBeforeCall(id, idempotencyKey, tacitAcceptanceInput, _callback);
+        Type localVarReturnType = new TypeToken<RadianEvent>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateInvoiceTacitAcceptanceRequest {
+        @javax.annotation.Nonnull
+        private final String id;
+        @javax.annotation.Nullable
+        private String idempotencyKey;
+        @javax.annotation.Nullable
+        private TacitAcceptanceInput tacitAcceptanceInput;
+
+        private APIcreateInvoiceTacitAcceptanceRequest(@javax.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set idempotencyKey
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
+         * @return APIcreateInvoiceTacitAcceptanceRequest
+         */
+        public APIcreateInvoiceTacitAcceptanceRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
+            this.idempotencyKey = idempotencyKey;
+            return this;
+        }
+
+        /**
+         * Set tacitAcceptanceInput
+         * @param tacitAcceptanceInput  (optional)
+         * @return APIcreateInvoiceTacitAcceptanceRequest
+         */
+        public APIcreateInvoiceTacitAcceptanceRequest tacitAcceptanceInput(@javax.annotation.Nullable TacitAcceptanceInput tacitAcceptanceInput) {
+            this.tacitAcceptanceInput = tacitAcceptanceInput;
+            return this;
+        }
+
+        /**
+         * Build call for createInvoiceTacitAcceptance
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 403 </td><td> La llave es de la empresa simulada: esto no existe en el entorno simulado. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createInvoiceTacitAcceptanceCall(id, idempotencyKey, tacitAcceptanceInput, _callback);
+        }
+
+        /**
+         * Execute createInvoiceTacitAcceptance request
+         * @return RadianEvent
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 403 </td><td> La llave es de la empresa simulada: esto no existe en el entorno simulado. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public RadianEvent execute() throws ApiException {
+            ApiResponse<RadianEvent> localVarResp = createInvoiceTacitAcceptanceWithHttpInfo(id, idempotencyKey, tacitAcceptanceInput);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createInvoiceTacitAcceptance request with HTTP info returned
+         * @return ApiResponse&lt;RadianEvent&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 403 </td><td> La llave es de la empresa simulada: esto no existe en el entorno simulado. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public ApiResponse<RadianEvent> executeWithHttpInfo() throws ApiException {
+            return createInvoiceTacitAcceptanceWithHttpInfo(id, idempotencyKey, tacitAcceptanceInput);
+        }
+
+        /**
+         * Execute createInvoiceTacitAcceptance request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 403 </td><td> La llave es de la empresa simulada: esto no existe en el entorno simulado. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<RadianEvent> _callback) throws ApiException {
+            return createInvoiceTacitAcceptanceAsync(id, idempotencyKey, tacitAcceptanceInput, _callback);
+        }
+    }
+
+    /**
+     * Enviar la aceptación tácita (034)
+     * Envía el evento 034 de esta factura propia (lo mismo que &#x60;POST /v1/radian_events&#x60; con &#x60;event_code: \&quot;034\&quot;&#x60; e &#x60;invoice_id&#x60;). El &#x60;GET&#x60; de la misma ruta dice si ya procede. Repetirlo devuelve el mismo evento.
+     * @param id  (required)
+     * @return APIcreateInvoiceTacitAcceptanceRequest
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 202 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 409 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 422 </td><td> Como en &#x60;POST /v1/radian_events&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 403 </td><td> La llave es de la empresa simulada: esto no existe en el entorno simulado. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+     </table>
+     */
+    public APIcreateInvoiceTacitAcceptanceRequest createInvoiceTacitAcceptance(@javax.annotation.Nonnull String id) {
+        return new APIcreateInvoiceTacitAcceptanceRequest(id);
     }
     private okhttp3.Call downloadInvoiceDianResponseCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
         String basePath = null;
@@ -2208,7 +2662,7 @@ public class InvoicesApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIsendInvoiceEmailRequest
          */
         public APIsendInvoiceEmailRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -2316,7 +2770,7 @@ public class InvoicesApi {
 
     /**
      * Reenviar el correo de una factura
-     * Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
+     * Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
      * @param id  (required)
      * @return APIsendInvoiceEmailRequest
      * @http.response.details
@@ -2334,5 +2788,229 @@ public class InvoicesApi {
      */
     public APIsendInvoiceEmailRequest sendInvoiceEmail(@javax.annotation.Nonnull String id) {
         return new APIsendInvoiceEmailRequest(id);
+    }
+    private okhttp3.Call voidInvoiceCall(@javax.annotation.Nonnull String id, @javax.annotation.Nullable String idempotencyKey, @javax.annotation.Nullable InvoiceVoidInput invoiceVoidInput, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = invoiceVoidInput;
+
+        // create path and map variables
+        String localVarPath = "/invoices/{id}/void"
+            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json",
+            "application/problem+json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (idempotencyKey != null) {
+            localVarHeaderParams.put("Idempotency-Key", localVarApiClient.parameterToString(idempotencyKey));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "llave" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call voidInvoiceValidateBeforeCall(@javax.annotation.Nonnull String id, @javax.annotation.Nullable String idempotencyKey, @javax.annotation.Nullable InvoiceVoidInput invoiceVoidInput, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling voidInvoice(Async)");
+        }
+
+        return voidInvoiceCall(id, idempotencyKey, invoiceVoidInput, _callback);
+
+    }
+
+
+    private ApiResponse<Document> voidInvoiceWithHttpInfo(@javax.annotation.Nonnull String id, @javax.annotation.Nullable String idempotencyKey, @javax.annotation.Nullable InvoiceVoidInput invoiceVoidInput) throws ApiException {
+        okhttp3.Call localVarCall = voidInvoiceValidateBeforeCall(id, idempotencyKey, invoiceVoidInput, null);
+        Type localVarReturnType = new TypeToken<Document>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call voidInvoiceAsync(@javax.annotation.Nonnull String id, @javax.annotation.Nullable String idempotencyKey, @javax.annotation.Nullable InvoiceVoidInput invoiceVoidInput, final ApiCallback<Document> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = voidInvoiceValidateBeforeCall(id, idempotencyKey, invoiceVoidInput, _callback);
+        Type localVarReturnType = new TypeToken<Document>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIvoidInvoiceRequest {
+        @javax.annotation.Nonnull
+        private final String id;
+        @javax.annotation.Nullable
+        private String idempotencyKey;
+        @javax.annotation.Nullable
+        private InvoiceVoidInput invoiceVoidInput;
+
+        private APIvoidInvoiceRequest(@javax.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Set idempotencyKey
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
+         * @return APIvoidInvoiceRequest
+         */
+        public APIvoidInvoiceRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
+            this.idempotencyKey = idempotencyKey;
+            return this;
+        }
+
+        /**
+         * Set invoiceVoidInput
+         * @param invoiceVoidInput  (optional)
+         * @return APIvoidInvoiceRequest
+         */
+        public APIvoidInvoiceRequest invoiceVoidInput(@javax.annotation.Nullable InvoiceVoidInput invoiceVoidInput) {
+            this.invoiceVoidInput = invoiceVoidInput;
+            return this;
+        }
+
+        /**
+         * Build call for voidInvoice
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return voidInvoiceCall(id, idempotencyKey, invoiceVoidInput, _callback);
+        }
+
+        /**
+         * Execute voidInvoice request
+         * @return Document
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public Document execute() throws ApiException {
+            ApiResponse<Document> localVarResp = voidInvoiceWithHttpInfo(id, idempotencyKey, invoiceVoidInput);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute voidInvoice request with HTTP info returned
+         * @return ApiResponse&lt;Document&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public ApiResponse<Document> executeWithHttpInfo() throws ApiException {
+            return voidInvoiceWithHttpInfo(id, idempotencyKey, invoiceVoidInput);
+        }
+
+        /**
+         * Execute voidInvoice request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 202 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<Document> _callback) throws ApiException {
+            return voidInvoiceAsync(id, idempotencyKey, invoiceVoidInput, _callback);
+        }
+    }
+
+    /**
+     * Anular una factura
+     * Anula la factura validada con una nota crédito por todo su valor (concepto 2, «Anulación de factura electrónica»), con su cliente, sus líneas y su pago. Repetirlo devuelve la misma nota. Si la factura ya tiene notas crédito, la anulación pasa de su saldo (422): devuelve lo que queda con &#x60;POST /v1/invoices/{id}/credit_notes&#x60;.
+     * @param id El id de la factura (&#x60;inv_…&#x60;). (required)
+     * @return APIvoidInvoiceRequest
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 202 </td><td> Como en &#x60;POST /v1/credit_notes&#x60;. </td><td>  * Location -  <br>  * Retry-After -  <br>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 402 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * Retry-After -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 503 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+        <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  * RateLimit-Policy -  <br>  * RateLimit -  <br>  * Trevol-Simulated -  <br>  </td></tr>
+     </table>
+     */
+    public APIvoidInvoiceRequest voidInvoice(@javax.annotation.Nonnull String id) {
+        return new APIvoidInvoiceRequest(id);
     }
 }

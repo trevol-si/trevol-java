@@ -177,7 +177,7 @@ public class EquivalentDocumentAdjustmentsApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcorrectEquivalentDocumentAdjustmentRequest
          */
         public APIcorrectEquivalentDocumentAdjustmentRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -267,7 +267,7 @@ public class EquivalentDocumentAdjustmentsApi {
 
     /**
      * Corregir una nota de ajuste del documento equivalente rechazada (mismo número) y reenviarla
-     * Corrige una nota de ajuste rechazada con el **mismo número** y la vuelve a enviar.  Solo si el documento está &#x60;rejected&#x60;, &#x60;error&#x60; o &#x60;pending&#x60;. Uno &#x60;accepted&#x60; no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es &#x60;409 invalid_state&#x60;: espera el resultado. El &#x60;external_id&#x60; y la numeración no se cambian. Pide &#x60;Idempotency-Key&#x60;.
+     * Corrige una nota de ajuste rechazada con el **mismo número** y la vuelve a enviar.  Solo si el documento está &#x60;rejected&#x60;, &#x60;error&#x60; o &#x60;pending&#x60;. Uno &#x60;accepted&#x60; no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es &#x60;409 invalid_state&#x60;: espera el resultado. El &#x60;external_id&#x60; y la numeración no se cambian. &#x60;Idempotency-Key&#x60; opcional.
      * @param id  (required)
      * @param equivalentDocumentAdjustmentInput  (required)
      * @return APIcorrectEquivalentDocumentAdjustmentRequest
@@ -374,7 +374,7 @@ public class EquivalentDocumentAdjustmentsApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcreateEquivalentDocumentAdjustmentRequest
          */
         public APIcreateEquivalentDocumentAdjustmentRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -480,7 +480,7 @@ public class EquivalentDocumentAdjustmentsApi {
 
     /**
      * Emitir una nota de ajuste del documento equivalente
-     * Genera la **nota de ajuste de un documento equivalente**: crédito (94) o débito (93) según &#x60;note_type&#x60;. El documento que ajusta es de Trevol (&#x60;equivalent_document.id&#x60;) o de otra plataforma. &#x60;concept&#x60; 1 a 5 (el 2 anula y lleva exactamente los valores del documento). Sin &#x60;customer&#x60; toma el del documento; en juegos el adquirente es la DIAN. Se expide como el documento: PDF, ZIP y correo.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+     * Genera la **nota de ajuste de un documento equivalente**: crédito (94) o débito (93) según &#x60;note_type&#x60;. El documento que ajusta es de Trevol (&#x60;equivalent_document.id&#x60;) o de otra plataforma. &#x60;concept&#x60; 1 a 5 (el 2 anula y lleva exactamente los valores del documento). Sin &#x60;customer&#x60; toma el del documento; en juegos el adquirente es la DIAN. Se expide como el documento: PDF, ZIP y correo.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
      * @param equivalentDocumentAdjustmentInput  (required)
      * @return APIcreateEquivalentDocumentAdjustmentRequest
      * @http.response.details
@@ -2073,7 +2073,7 @@ public class EquivalentDocumentAdjustmentsApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIsendEquivalentDocumentAdjustmentEmailRequest
          */
         public APIsendEquivalentDocumentAdjustmentEmailRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -2181,7 +2181,7 @@ public class EquivalentDocumentAdjustmentsApi {
 
     /**
      * Reenviar el correo de una nota de ajuste del documento equivalente
-     * Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
+     * Reenvía el correo del documento validado: el mismo ZIP (el AttachedDocument y el PDF), la misma plantilla y el mismo asunto. Sin cuerpo, va al destinatario de siempre: en producción, el correo del comprador (&#x60;customer.email&#x60;); en habilitación, solo a quien emitió el documento (con «[PRUEBA – sin validez legal]» en el asunto). Con &#x60;to&#x60; (de 1 a 3 direcciones; solo producción y solo con el permiso &#x60;customers:read&#x60;, porque el ZIP trae los datos del comprador) va a esas direcciones, un correo por destinatario: nadie ve a los demás.  Solo sirve cuando el documento está validado y su correo original ya terminó (si todavía se está enviando o se va a reintentar, 409 &#x60;invalid_state&#x60; con &#x60;reason: delivery_pending&#x60; y &#x60;Retry-After&#x60;; si ya no está programada, &#x60;delivery_incomplete&#x60;, sin reintento). Si el correo original falló y ya no se va a reintentar, sí se puede reenviar. A una dirección que rebotó o se quejó no le volvemos a escribir (409 &#x60;email_suppressed&#x60;). Topes: 5 reenvíos por documento al día y 200 por empresa al día en producción (20 en habilitación; cuentan reenvíos, no destinatarios: con 3 direcciones, hasta 600 correos); al pasarse, 429 con &#x60;limit: \&quot;email_resend\&quot;&#x60; y &#x60;Retry-After&#x60; hasta la medianoche (hora de Colombia).  Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve el mismo resultado sin volver a enviar. El reenvío queda en &#x60;delivery.email_resends&#x60; del documento (&#x60;last.deliveries&#x60; dice cómo le fue a cada destinatario del último reenvío, también si rebotó o se quejó después); &#x60;delivery.status&#x60; y &#x60;delivery.email&#x60; siguen hablando del correo original. Sin &#x60;customers:read&#x60;, las direcciones salen en &#x60;null&#x60;.
      * @param id  (required)
      * @return APIsendEquivalentDocumentAdjustmentEmailRequest
      * @http.response.details

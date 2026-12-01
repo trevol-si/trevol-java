@@ -29,6 +29,7 @@ import si.trevol.generado.model.Customer;
 import si.trevol.generado.model.Delivery;
 import si.trevol.generado.model.DeliveryTerms;
 import si.trevol.generado.model.DianResult;
+import si.trevol.generado.model.DocumentFileUrls;
 import si.trevol.generado.model.DocumentTotals;
 import si.trevol.generado.model.Interoperability;
 import si.trevol.generado.model.InvoiceContingency;
@@ -231,6 +232,11 @@ public class Document {
   @SerializedName(SERIALIZED_NAME_PDF_DESIGN)
   @javax.annotation.Nullable
   private PdfDesignApplied pdfDesign;
+
+  public static final String SERIALIZED_NAME_FILE_URLS = "file_urls";
+  @SerializedName(SERIALIZED_NAME_FILE_URLS)
+  @javax.annotation.Nullable
+  private DocumentFileUrls fileUrls;
 
   public Document() {
   }
@@ -869,6 +875,25 @@ public class Document {
     this.pdfDesign = pdfDesign;
   }
 
+
+  public Document fileUrls(@javax.annotation.Nullable DocumentFileUrls fileUrls) {
+    this.fileUrls = fileUrls;
+    return this;
+  }
+
+  /**
+   * La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.
+   * @return fileUrls
+   */
+  @javax.annotation.Nullable
+  public DocumentFileUrls getFileUrls() {
+    return fileUrls;
+  }
+
+  public void setFileUrls(@javax.annotation.Nullable DocumentFileUrls fileUrls) {
+    this.fileUrls = fileUrls;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -956,13 +981,14 @@ public class Document {
         Objects.equals(this.createdAt, document.createdAt) &&
         Objects.equals(this.updatedAt, document.updatedAt) &&
         Objects.equals(this.pdfDesignId, document.pdfDesignId) &&
-        Objects.equals(this.pdfDesign, document.pdfDesign)&&
+        Objects.equals(this.pdfDesign, document.pdfDesign) &&
+        Objects.equals(this.fileUrls, document.fileUrls)&&
         Objects.equals(this.additionalProperties, document.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, _object, environment, simulated, status, number, prefix, externalId, origin, cufe, cude, qr, issuedAt, customer, items, payment, invoice, documentType, operationType, currency, copTotals, deliveryTerms, shipment, dueDiligence, interoperability, contingency, totals, dian, delivery, createdAt, updatedAt, pdfDesignId, pdfDesign, additionalProperties);
+    return Objects.hash(id, _object, environment, simulated, status, number, prefix, externalId, origin, cufe, cude, qr, issuedAt, customer, items, payment, invoice, documentType, operationType, currency, copTotals, deliveryTerms, shipment, dueDiligence, interoperability, contingency, totals, dian, delivery, createdAt, updatedAt, pdfDesignId, pdfDesign, fileUrls, additionalProperties);
   }
 
   @Override
@@ -1002,6 +1028,7 @@ public class Document {
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    pdfDesignId: ").append(toIndentedString(pdfDesignId)).append("\n");
     sb.append("    pdfDesign: ").append(toIndentedString(pdfDesign)).append("\n");
+    sb.append("    fileUrls: ").append(toIndentedString(fileUrls)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -1021,7 +1048,7 @@ public class Document {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "object", "environment", "simulated", "status", "number", "prefix", "external_id", "origin", "cufe", "cude", "qr", "issued_at", "customer", "items", "payment", "invoice", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability", "contingency", "totals", "dian", "delivery", "created_at", "updated_at", "pdf_design_id", "pdf_design"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "object", "environment", "simulated", "status", "number", "prefix", "external_id", "origin", "cufe", "cude", "qr", "issued_at", "customer", "items", "payment", "invoice", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability", "contingency", "totals", "dian", "delivery", "created_at", "updated_at", "pdf_design_id", "pdf_design", "file_urls"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1146,6 +1173,10 @@ public class Document {
       // validate the optional field `pdf_design`
       if (jsonObj.get("pdf_design") != null && !jsonObj.get("pdf_design").isJsonNull()) {
         PdfDesignApplied.validateJsonElement(jsonObj.get("pdf_design"));
+      }
+      // validate the optional field `file_urls`
+      if (jsonObj.get("file_urls") != null && !jsonObj.get("file_urls").isJsonNull()) {
+        DocumentFileUrls.validateJsonElement(jsonObj.get("file_urls"));
       }
   }
 

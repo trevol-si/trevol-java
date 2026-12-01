@@ -75,7 +75,7 @@ public class SupportItemTax {
   }
 
   /**
-   * Código (texto).
+   * Código (texto). También su nombre: &#x60;iva&#x60; (01), &#x60;ic&#x60; (02), &#x60;ica&#x60; (03), &#x60;inc&#x60; (04), &#x60;inc_bolsas&#x60; (22), &#x60;ibua&#x60; (34), &#x60;icui&#x60; (35).
    * @return code
    */
   @javax.annotation.Nonnull

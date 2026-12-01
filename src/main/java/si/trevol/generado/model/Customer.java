@@ -309,7 +309,7 @@ public class Customer {
   }
 
   /**
-   * Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA…
+   * Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA… También su nombre: &#x60;rc&#x60; (11), &#x60;ti&#x60; (12), &#x60;cc&#x60; (13), &#x60;te&#x60; (21), &#x60;ce&#x60; (22), &#x60;nit&#x60; (31), &#x60;passport&#x60; (41), &#x60;foreign_id&#x60; (42), &#x60;pep&#x60; (47), &#x60;ppt&#x60; (48), &#x60;foreign_nit&#x60; (50), &#x60;nuip&#x60; (91).
    * @return documentType
    */
   @javax.annotation.Nullable

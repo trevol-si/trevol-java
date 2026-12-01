@@ -28,6 +28,8 @@ public final class Transporte implements Interceptor {
     private static final java.util.Set<String> EN_CURSO = java.util.Set.of("request_in_progress", "previous_event_pending");
     private static final String PROBLEMA = "application/problem+json";
     private static final Pattern CLAVE_VALIDA = Pattern.compile("^[!-~]{1,255}$");
+    /** El prefijo de la Idempotency-Key que genera el SDK (la de la persona nunca se toca). */
+    static final String PREFIJO_CLAVE = "trevol-sdk:";
 
     /** Qué pasó en un intento: una respuesta (con estado) o un fallo de red (sin respuesta). {@code retryAfter} en segundos, ya resuelto. */
     public static final class Resultado {
@@ -224,7 +226,9 @@ public final class Transporte implements Interceptor {
         if (op != null && op.idempotente) {
             String dada = original.header("Idempotency-Key");
             if (dada == null) {
-                clave = uuid.get();
+                // La automática lleva el prefijo `trevol-sdk:`: el servidor, al verlo en la creación de un documento con `external_id`, usa el
+                // `external_id` como clave, y así un reintento después de reiniciar el proceso (otra clave automática) repite el mismo documento en vez de un 409.
+                clave = PREFIJO_CLAVE + uuid.get();
             } else {
                 validarClave(dada);
                 clave = dada;

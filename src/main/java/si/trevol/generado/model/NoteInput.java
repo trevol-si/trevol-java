@@ -395,7 +395,7 @@ public class NoteInput {
   }
 
   /**
-   * Concepto de corrección: NC 1–6, ND 1–4.
+   * Concepto de corrección: NC 1–6, ND 1–4. En la nota crédito también su nombre: &#x60;return&#x60; (1), &#x60;void&#x60; (2), &#x60;discount&#x60; (3), &#x60;price_adjustment&#x60; (4), &#x60;early_payment_discount&#x60; (5), &#x60;volume_discount&#x60; (6); en la débito: &#x60;interest&#x60; (1), &#x60;expenses&#x60; (2), &#x60;value_change&#x60; (3), &#x60;other&#x60; (4).
    * @return concept
    */
   @javax.annotation.Nonnull

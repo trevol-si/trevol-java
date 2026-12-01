@@ -80,7 +80,7 @@ public class Withholding {
   }
 
   /**
-   * Código (texto).
+   * Código (texto). También su nombre: &#x60;reteiva&#x60; (05), &#x60;reterenta&#x60; (06), &#x60;reteica&#x60; (07).
    * @return code
    */
   @javax.annotation.Nonnull

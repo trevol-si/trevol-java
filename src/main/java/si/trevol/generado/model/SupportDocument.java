@@ -33,6 +33,7 @@ import si.trevol.generado.model.Seller;
 import si.trevol.generado.model.SupportAdjustmentReference;
 import si.trevol.generado.model.SupportCurrency;
 import si.trevol.generado.model.SupportDocumentDelivery;
+import si.trevol.generado.model.SupportDocumentFileUrls;
 import si.trevol.generado.model.SupportItem;
 
 import com.google.gson.Gson;
@@ -193,6 +194,11 @@ public class SupportDocument {
   @SerializedName(SERIALIZED_NAME_ADJUSTMENT_NOTE)
   @javax.annotation.Nullable
   private SupportAdjustmentReference adjustmentNote;
+
+  public static final String SERIALIZED_NAME_FILE_URLS = "file_urls";
+  @SerializedName(SERIALIZED_NAME_FILE_URLS)
+  @javax.annotation.Nullable
+  private SupportDocumentFileUrls fileUrls;
 
   public SupportDocument() {
   }
@@ -714,6 +720,25 @@ public class SupportDocument {
     this.adjustmentNote = adjustmentNote;
   }
 
+
+  public SupportDocument fileUrls(@javax.annotation.Nullable SupportDocumentFileUrls fileUrls) {
+    this.fileUrls = fileUrls;
+    return this;
+  }
+
+  /**
+   * La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.
+   * @return fileUrls
+   */
+  @javax.annotation.Nullable
+  public SupportDocumentFileUrls getFileUrls() {
+    return fileUrls;
+  }
+
+  public void setFileUrls(@javax.annotation.Nullable SupportDocumentFileUrls fileUrls) {
+    this.fileUrls = fileUrls;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -794,13 +819,14 @@ public class SupportDocument {
         Objects.equals(this.references, supportDocument.references) &&
         Objects.equals(this.allowanceCharges, supportDocument.allowanceCharges) &&
         Objects.equals(this.transmission, supportDocument.transmission) &&
-        Objects.equals(this.adjustmentNote, supportDocument.adjustmentNote)&&
+        Objects.equals(this.adjustmentNote, supportDocument.adjustmentNote) &&
+        Objects.equals(this.fileUrls, supportDocument.fileUrls)&&
         Objects.equals(this.additionalProperties, supportDocument.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, _object, environment, simulated, status, number, prefix, externalId, origin, qr, issuedAt, items, payment, currency, totals, dian, delivery, createdAt, updatedAt, cuds, seller, notes, references, allowanceCharges, transmission, adjustmentNote, additionalProperties);
+    return Objects.hash(id, _object, environment, simulated, status, number, prefix, externalId, origin, qr, issuedAt, items, payment, currency, totals, dian, delivery, createdAt, updatedAt, cuds, seller, notes, references, allowanceCharges, transmission, adjustmentNote, fileUrls, additionalProperties);
   }
 
   @Override
@@ -833,6 +859,7 @@ public class SupportDocument {
     sb.append("    allowanceCharges: ").append(toIndentedString(allowanceCharges)).append("\n");
     sb.append("    transmission: ").append(toIndentedString(transmission)).append("\n");
     sb.append("    adjustmentNote: ").append(toIndentedString(adjustmentNote)).append("\n");
+    sb.append("    fileUrls: ").append(toIndentedString(fileUrls)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -852,7 +879,7 @@ public class SupportDocument {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "object", "environment", "simulated", "status", "number", "prefix", "external_id", "origin", "qr", "issued_at", "items", "payment", "currency", "totals", "dian", "delivery", "created_at", "updated_at", "cuds", "seller", "notes", "references", "allowance_charges", "transmission", "adjustment_note"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "object", "environment", "simulated", "status", "number", "prefix", "external_id", "origin", "qr", "issued_at", "items", "payment", "currency", "totals", "dian", "delivery", "created_at", "updated_at", "cuds", "seller", "notes", "references", "allowance_charges", "transmission", "adjustment_note", "file_urls"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -967,6 +994,10 @@ public class SupportDocument {
       // validate the optional field `adjustment_note`
       if (jsonObj.get("adjustment_note") != null && !jsonObj.get("adjustment_note").isJsonNull()) {
         SupportAdjustmentReference.validateJsonElement(jsonObj.get("adjustment_note"));
+      }
+      // validate the optional field `file_urls`
+      if (jsonObj.get("file_urls") != null && !jsonObj.get("file_urls").isJsonNull()) {
+        SupportDocumentFileUrls.validateJsonElement(jsonObj.get("file_urls"));
       }
   }
 

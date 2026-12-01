@@ -175,7 +175,7 @@ public class SupportDocumentAdjustmentsApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcorrectSupportDocumentAdjustmentRequest
          */
         public APIcorrectSupportDocumentAdjustmentRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -261,7 +261,7 @@ public class SupportDocumentAdjustmentsApi {
 
     /**
      * Corregir una nota de ajuste del documento soporte rechazada (mismo número) y reenviarla
-     * Corrige una nota de ajuste rechazada con el **mismo número** y la vuelve a enviar.  Solo si el documento está &#x60;rejected&#x60;, &#x60;error&#x60; o &#x60;pending&#x60;. Uno &#x60;accepted&#x60; no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es &#x60;409 invalid_state&#x60;: espera el resultado. El &#x60;external_id&#x60; y la numeración no se cambian. Pide &#x60;Idempotency-Key&#x60;.
+     * Corrige una nota de ajuste rechazada con el **mismo número** y la vuelve a enviar.  Solo si el documento está &#x60;rejected&#x60;, &#x60;error&#x60; o &#x60;pending&#x60;. Uno &#x60;accepted&#x60; no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es &#x60;409 invalid_state&#x60;: espera el resultado. El &#x60;external_id&#x60; y la numeración no se cambian. &#x60;Idempotency-Key&#x60; opcional.
      * @param id  (required)
      * @param supportDocumentAdjustmentInput  (required)
      * @return APIcorrectSupportDocumentAdjustmentRequest
@@ -367,7 +367,7 @@ public class SupportDocumentAdjustmentsApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcreateSupportDocumentAdjustmentRequest
          */
         public APIcreateSupportDocumentAdjustmentRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -469,7 +469,7 @@ public class SupportDocumentAdjustmentsApi {
 
     /**
      * Emitir una nota de ajuste del documento soporte
-     * Genera la **nota de ajuste de un documento soporte** (95): corrige o anula una compra ya validada. El documento que ajusta es de Trevol (&#x60;support_document.id&#x60;) o de otra plataforma (&#x60;number&#x60;, &#x60;cuds&#x60;, &#x60;issue_date&#x60; y &#x60;total&#x60;). &#x60;concept&#x60; 1 a 5; el 2 anula y lleva exactamente los valores del documento. Sin &#x60;seller&#x60; hereda el del documento de Trevol. La suma de las notas no puede pasar del saldo del documento. Un documento soporte rechazado no se ajusta: se corrige con &#x60;PUT&#x60;.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+     * Genera la **nota de ajuste de un documento soporte** (95): corrige o anula una compra ya validada. El documento que ajusta es de Trevol (&#x60;support_document.id&#x60;) o de otra plataforma (&#x60;number&#x60;, &#x60;cuds&#x60;, &#x60;issue_date&#x60; y &#x60;total&#x60;). &#x60;concept&#x60; 1 a 5; el 2 anula y lleva exactamente los valores del documento. Sin &#x60;seller&#x60; hereda el del documento de Trevol. La suma de las notas no puede pasar del saldo del documento. Un documento soporte rechazado no se ajusta: se corrige con &#x60;PUT&#x60;.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
      * @param supportDocumentAdjustmentInput  (required)
      * @return APIcreateSupportDocumentAdjustmentRequest
      * @http.response.details

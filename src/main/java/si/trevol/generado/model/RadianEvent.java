@@ -24,6 +24,7 @@ import java.time.OffsetDateTime;
 import java.util.Arrays;
 import si.trevol.generado.model.DianResult;
 import si.trevol.generado.model.EventClaim;
+import si.trevol.generado.model.RadianEventFileUrls;
 import si.trevol.generado.model.RadianEventInvoice;
 
 import com.google.gson.Gson;
@@ -159,6 +160,11 @@ public class RadianEvent {
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
   @javax.annotation.Nullable
   private OffsetDateTime updatedAt;
+
+  public static final String SERIALIZED_NAME_FILE_URLS = "file_urls";
+  @SerializedName(SERIALIZED_NAME_FILE_URLS)
+  @javax.annotation.Nullable
+  private RadianEventFileUrls fileUrls;
 
   public RadianEvent() {
   }
@@ -561,6 +567,25 @@ public class RadianEvent {
     this.updatedAt = updatedAt;
   }
 
+
+  public RadianEvent fileUrls(@javax.annotation.Nullable RadianEventFileUrls fileUrls) {
+    this.fileUrls = fileUrls;
+    return this;
+  }
+
+  /**
+   * La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.
+   * @return fileUrls
+   */
+  @javax.annotation.Nullable
+  public RadianEventFileUrls getFileUrls() {
+    return fileUrls;
+  }
+
+  public void setFileUrls(@javax.annotation.Nullable RadianEventFileUrls fileUrls) {
+    this.fileUrls = fileUrls;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -636,13 +661,14 @@ public class RadianEvent {
         Objects.equals(this.alreadyRegisteredElsewhere, radianEvent.alreadyRegisteredElsewhere) &&
         Objects.equals(this.tacit, radianEvent.tacit) &&
         Objects.equals(this.createdAt, radianEvent.createdAt) &&
-        Objects.equals(this.updatedAt, radianEvent.updatedAt)&&
+        Objects.equals(this.updatedAt, radianEvent.updatedAt) &&
+        Objects.equals(this.fileUrls, radianEvent.fileUrls)&&
         Objects.equals(this.additionalProperties, radianEvent.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, _object, environment, status, eventCode, number, prefix, externalId, origin, cude, issuedAt, invoice, claim, software, provider, dian, alreadyRegistered, alreadyRegisteredElsewhere, tacit, createdAt, updatedAt, additionalProperties);
+    return Objects.hash(id, _object, environment, status, eventCode, number, prefix, externalId, origin, cude, issuedAt, invoice, claim, software, provider, dian, alreadyRegistered, alreadyRegisteredElsewhere, tacit, createdAt, updatedAt, fileUrls, additionalProperties);
   }
 
   @Override
@@ -670,6 +696,7 @@ public class RadianEvent {
     sb.append("    tacit: ").append(toIndentedString(tacit)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    fileUrls: ").append(toIndentedString(fileUrls)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -689,7 +716,7 @@ public class RadianEvent {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "object", "environment", "status", "event_code", "number", "prefix", "external_id", "origin", "cude", "issued_at", "invoice", "claim", "software", "provider", "dian", "already_registered", "already_registered_elsewhere", "tacit", "created_at", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "object", "environment", "status", "event_code", "number", "prefix", "external_id", "origin", "cude", "issued_at", "invoice", "claim", "software", "provider", "dian", "already_registered", "already_registered_elsewhere", "tacit", "created_at", "updated_at", "file_urls"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -755,6 +782,10 @@ public class RadianEvent {
       // validate the optional field `dian`
       if (jsonObj.get("dian") != null && !jsonObj.get("dian").isJsonNull()) {
         DianResult.validateJsonElement(jsonObj.get("dian"));
+      }
+      // validate the optional field `file_urls`
+      if (jsonObj.get("file_urls") != null && !jsonObj.get("file_urls").isJsonNull()) {
+        RadianEventFileUrls.validateJsonElement(jsonObj.get("file_urls"));
       }
   }
 

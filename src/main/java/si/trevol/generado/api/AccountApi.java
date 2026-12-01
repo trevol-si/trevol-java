@@ -172,7 +172,7 @@ public class AccountApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcreateAccountCompanyRequest
          */
         public APIcreateAccountCompanyRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -191,7 +191,6 @@ public class AccountApi {
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 201 </td><td> La empresa reservada (&#x60;pending&#x60;) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
-            <tr><td> 400 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
@@ -213,7 +212,6 @@ public class AccountApi {
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 201 </td><td> La empresa reservada (&#x60;pending&#x60;) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
-            <tr><td> 400 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
@@ -236,7 +234,6 @@ public class AccountApi {
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 201 </td><td> La empresa reservada (&#x60;pending&#x60;) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
-            <tr><td> 400 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
@@ -259,7 +256,6 @@ public class AccountApi {
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 201 </td><td> La empresa reservada (&#x60;pending&#x60;) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
-            <tr><td> 400 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
@@ -274,7 +270,7 @@ public class AccountApi {
 
     /**
      * Reservar una empresa
-     * Reserva una empresa nueva en tu cuenta: responde 201 con ella en &#x60;pending&#x60;. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en &#x60;onboarding_url&#x60;: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (&#x60;tva_live_…&#x60;; con una &#x60;tva_test_…&#x60;, 403 con &#x60;reason: live_mode_required&#x60;) que tenga &#x60;companies:write&#x60;; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con &#x60;required_permission: companies:write&#x60;). &#x60;Idempotency-Key&#x60; obligatoria (7 días; la comparten las llaves de la cuenta en el mismo ambiente): repetirla devuelve la misma respuesta (201 o 409) con &#x60;Idempotent-Replayed: true&#x60;. Si el NIT ya está en tu cuenta: 409 &#x60;company_exists&#x60; con la empresa en &#x60;company&#x60;. Tope: 20 altas por hora y 100 por día por cuenta (429 &#x60;company_limit_reached&#x60;, con &#x60;limit&#x60; y &#x60;retry_after&#x60;).
+     * Reserva una empresa nueva en tu cuenta: responde 201 con ella en &#x60;pending&#x60;. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en &#x60;onboarding_url&#x60;: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (&#x60;tva_live_…&#x60;; con una &#x60;tva_test_…&#x60;, 403 con &#x60;reason: live_mode_required&#x60;) que tenga &#x60;companies:write&#x60;; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con &#x60;required_permission: companies:write&#x60;). Con &#x60;Idempotency-Key&#x60; (opcional; 7 días; la comparten las llaves de la cuenta en el mismo ambiente), repetirla devuelve la misma respuesta (201 o 409) con &#x60;Idempotent-Replayed: true&#x60;. Si el NIT ya está en tu cuenta: 409 &#x60;company_exists&#x60; con la empresa en &#x60;company&#x60;. Tope: 20 altas por hora y 100 por día por cuenta (429 &#x60;company_limit_reached&#x60;, con &#x60;limit&#x60; y &#x60;retry_after&#x60;).
      * @param accountCompanyInput  (required)
      * @return APIcreateAccountCompanyRequest
      * @http.response.details
@@ -283,7 +279,6 @@ public class AccountApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
         <tr><td> 201 </td><td> La empresa reservada (&#x60;pending&#x60;) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
-        <tr><td> 400 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
         <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
         <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
         <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
@@ -392,7 +387,7 @@ public class AccountApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcreateAccountCompanyApiKeyRequest
          */
         public APIcreateAccountCompanyApiKeyRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -411,7 +406,6 @@ public class AccountApi {
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 201 </td><td> La llave, con su token (una sola vez) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
-            <tr><td> 400 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
@@ -434,7 +428,6 @@ public class AccountApi {
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 201 </td><td> La llave, con su token (una sola vez) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
-            <tr><td> 400 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
@@ -458,7 +451,6 @@ public class AccountApi {
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 201 </td><td> La llave, con su token (una sola vez) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
-            <tr><td> 400 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
@@ -482,7 +474,6 @@ public class AccountApi {
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
             <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 201 </td><td> La llave, con su token (una sola vez) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
-            <tr><td> 400 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
             <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
@@ -498,7 +489,7 @@ public class AccountApi {
 
     /**
      * Crear una llave de empresa
-     * Crea una llave &#x60;tvl_&#x60; de la empresa en el ambiente de tu llave de administración (&#x60;tvl_test_…&#x60; con una &#x60;tva_test_…&#x60;, &#x60;tvl_live_…&#x60; con una &#x60;tva_live_…&#x60;) y responde 201 con su &#x60;token&#x60; UNA vez: guárdalo, Trevol solo guarda su hash. &#x60;Idempotency-Key&#x60; obligatoria: repetirla devuelve la misma llave con &#x60;token: null&#x60; e &#x60;Idempotent-Replayed: true&#x60;. La empresa tiene que estar habilitada (si no, 422 &#x60;company_not_enabled&#x60;) y tener menos de 10 llaves activas, contando los dos ambientes (si no, 409 &#x60;key_limit_reached&#x60;). &#x60;customers_read&#x60; solo si tu llave de administración tiene &#x60;customers:read&#x60; (si no, 403 con &#x60;required_permission&#x60;). Al titular de la cuenta le llega un correo. Pide &#x60;keys:write&#x60;: trata a esa llave como una que emite. Crear y revocar suman 60 por hora por llave (429 con &#x60;limit: api_keys&#x60;). Si revocas la llave de administración, caen con ella las llaves que creó.
+     * Crea una llave &#x60;tvl_&#x60; de la empresa en el ambiente de tu llave de administración (&#x60;tvl_test_…&#x60; con una &#x60;tva_test_…&#x60;, &#x60;tvl_live_…&#x60; con una &#x60;tva_live_…&#x60;) y responde 201 con su &#x60;token&#x60; UNA vez: guárdalo, Trevol solo guarda su hash. Con &#x60;Idempotency-Key&#x60; (opcional), repetirla devuelve la misma llave con &#x60;token: null&#x60; e &#x60;Idempotent-Replayed: true&#x60;. La empresa tiene que estar habilitada (si no, 422 &#x60;company_not_enabled&#x60;) y tener menos de 10 llaves activas, contando los dos ambientes (si no, 409 &#x60;key_limit_reached&#x60;). &#x60;customers_read&#x60; solo si tu llave de administración tiene &#x60;customers:read&#x60; (si no, 403 con &#x60;required_permission&#x60;). Al titular de la cuenta le llega un correo. Pide &#x60;keys:write&#x60;: trata a esa llave como una que emite. Crear y revocar suman 60 por hora por llave (429 con &#x60;limit: api_keys&#x60;). Si revocas la llave de administración, caen con ella las llaves que creó.
      * @param id El &#x60;com_…&#x60; de la empresa. (required)
      * @param accountApiKeyInput  (required)
      * @return APIcreateAccountCompanyApiKeyRequest
@@ -508,7 +499,6 @@ public class AccountApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
         <tr><td> 201 </td><td> La llave, con su token (una sola vez) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
-        <tr><td> 400 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
         <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
         <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>
         <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Idempotent-Replayed -  <br>  </td></tr>

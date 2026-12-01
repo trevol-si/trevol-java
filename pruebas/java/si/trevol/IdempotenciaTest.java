@@ -27,7 +27,7 @@ class IdempotenciaTest {
             b.trevol.invoices().createInvoice(entrada()).execute();
             Set<String> claves = b.peticiones.stream().map(p -> p.cabeceras.get("Idempotency-Key")).collect(Collectors.toSet());
             assertEquals(3, b.peticiones.size());
-            assertEquals(Set.of("00000000-0000-4000-8000-000000000001"), claves);
+            assertEquals(Set.of("trevol-sdk:00000000-0000-4000-8000-000000000001"), claves);
             assertEquals(1, b.peticiones.stream().map(p -> p.cuerpo).distinct().count()); // el cuerpo viaja entero en cada intento
             assertTrue(b.peticiones.get(2).cuerpo.replace(" ", "").contains("\"external_id\":\"VENTA-2026-000123\""));
             assertEquals(2, b.esperas.size());
@@ -63,7 +63,7 @@ class IdempotenciaTest {
     void laLlevaElErrorParaReintentarMasTardeConLaMisma() throws Exception {
         try (Banco b = new Banco(Banco.problema(422, "dian_rejected"))) {
             DianRejectedException e = assertThrows(DianRejectedException.class, () -> b.trevol.invoices().createInvoice(entrada()).execute());
-            assertEquals("00000000-0000-4000-8000-000000000001", e.getIdempotencyKey());
+            assertEquals("trevol-sdk:00000000-0000-4000-8000-000000000001", e.getIdempotencyKey());
         }
     }
 

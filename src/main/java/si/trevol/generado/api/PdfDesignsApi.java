@@ -354,7 +354,7 @@ public class PdfDesignsApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcreatePdfDesignRequest
          */
         public APIcreatePdfDesignRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {

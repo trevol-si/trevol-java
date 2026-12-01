@@ -393,7 +393,7 @@ public class WebhookEndpointUpdate {
   }
 
   /**
-   * Solo con &#x60;events: [\&quot;*\&quot;]&#x60; (si no, 422 en &#x60;/follow_latest_catalog&#x60;): el endpoint sigue el catálogo más nuevo. Cambiar a una lista explícita lo apaga.
+   * Opcional. Con &#x60;events: [\&quot;*\&quot;]&#x60; vale true por defecto: el endpoint recibe todos los tipos, también los que se agreguen. &#x60;false&#x60; lo deja en el catálogo vigente. Solo con &#x60;[\&quot;*\&quot;]&#x60; (si no, 422 en &#x60;/follow_latest_catalog&#x60;).
    * @return followLatestCatalog
    */
   @javax.annotation.Nullable

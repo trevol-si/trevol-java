@@ -86,7 +86,7 @@ public class WebhookEndpoint {
   private List<String> events;
 
   /**
-   * Qué catálogo recibe con &#x60;[\&quot;*\&quot;]&#x60;: &#x60;1&#x60; &#x3D; el de la fase 2 (facturas, notas, saldo, numeración y certificado); &#x60;2&#x60; &#x3D; también documento soporte, documento equivalente, nómina y eventos RADIAN; &#x60;3&#x60; &#x3D; también lo recibido, la sincronización con la DIAN, la numeración automática, los lotes y la contingencia; &#x60;4&#x60; &#x3D; también los clientes y productos del catálogo, el rango de numeración agotado y los reportes asíncronos. Un endpoint queda en el catálogo con que se guardó hasta que guardes de nuevo su lista de eventos (PATCH &#x60;events&#x60;) o actives &#x60;follow_latest_catalog&#x60;; los nuevos nacen en 4. Una lista explícita siempre recibe lo que pide.
+   * Qué catálogo recibe con &#x60;[\&quot;*\&quot;]&#x60;: &#x60;1&#x60; &#x3D; el de la fase 2 (facturas, notas, saldo, numeración y certificado); &#x60;2&#x60; &#x3D; también documento soporte, documento equivalente, nómina y eventos RADIAN; &#x60;3&#x60; &#x3D; también lo recibido, la sincronización con la DIAN, la numeración automática, los lotes y la contingencia; &#x60;4&#x60; &#x3D; también los clientes y productos del catálogo, el rango de numeración agotado y los reportes asíncronos. Un endpoint queda en el catálogo con que se guardó hasta que guardes de nuevo su lista de eventos (PATCH &#x60;events&#x60;); un &#x60;[\&quot;*\&quot;]&#x60; nuevo sigue el catálogo más nuevo salvo que pongas &#x60;follow_latest_catalog: false&#x60;. Una lista explícita siempre recibe lo que pide.
    */
   @JsonAdapter(CatalogVersionEnum.Adapter.class)
   public enum CatalogVersionEnum {
@@ -312,7 +312,7 @@ public class WebhookEndpoint {
   }
 
   /**
-   * Qué catálogo recibe con &#x60;[\&quot;*\&quot;]&#x60;: &#x60;1&#x60; &#x3D; el de la fase 2 (facturas, notas, saldo, numeración y certificado); &#x60;2&#x60; &#x3D; también documento soporte, documento equivalente, nómina y eventos RADIAN; &#x60;3&#x60; &#x3D; también lo recibido, la sincronización con la DIAN, la numeración automática, los lotes y la contingencia; &#x60;4&#x60; &#x3D; también los clientes y productos del catálogo, el rango de numeración agotado y los reportes asíncronos. Un endpoint queda en el catálogo con que se guardó hasta que guardes de nuevo su lista de eventos (PATCH &#x60;events&#x60;) o actives &#x60;follow_latest_catalog&#x60;; los nuevos nacen en 4. Una lista explícita siempre recibe lo que pide.
+   * Qué catálogo recibe con &#x60;[\&quot;*\&quot;]&#x60;: &#x60;1&#x60; &#x3D; el de la fase 2 (facturas, notas, saldo, numeración y certificado); &#x60;2&#x60; &#x3D; también documento soporte, documento equivalente, nómina y eventos RADIAN; &#x60;3&#x60; &#x3D; también lo recibido, la sincronización con la DIAN, la numeración automática, los lotes y la contingencia; &#x60;4&#x60; &#x3D; también los clientes y productos del catálogo, el rango de numeración agotado y los reportes asíncronos. Un endpoint queda en el catálogo con que se guardó hasta que guardes de nuevo su lista de eventos (PATCH &#x60;events&#x60;); un &#x60;[\&quot;*\&quot;]&#x60; nuevo sigue el catálogo más nuevo salvo que pongas &#x60;follow_latest_catalog: false&#x60;. Una lista explícita siempre recibe lo que pide.
    * @return catalogVersion
    */
   @javax.annotation.Nullable
@@ -369,7 +369,7 @@ public class WebhookEndpoint {
   }
 
   /**
-   * Con &#x60;events: [\&quot;*\&quot;]&#x60;, recibe el catálogo más nuevo sin volver a guardar la lista (y &#x60;catalog_version&#x60; dice ese catálogo). Por defecto false: un &#x60;[\&quot;*\&quot;]&#x60; se queda en el catálogo con que se guardó. Tu receptor tiene que ignorar los tipos que no conoce.
+   * Con &#x60;events: [\&quot;*\&quot;]&#x60;, recibe el catálogo más nuevo sin volver a guardar la lista (y &#x60;catalog_version&#x60; dice ese catálogo). Un &#x60;[\&quot;*\&quot;]&#x60; nace con true. Tu receptor tiene que ignorar los tipos que no conoce.
    * @return followLatestCatalog
    */
   @javax.annotation.Nullable

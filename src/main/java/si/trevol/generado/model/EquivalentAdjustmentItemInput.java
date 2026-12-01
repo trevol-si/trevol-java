@@ -133,6 +133,11 @@ public class EquivalentAdjustmentItemInput {
   @javax.annotation.Nullable
   private ItemMandator mandator;
 
+  public static final String SERIALIZED_NAME_VAT = "vat";
+  @SerializedName(SERIALIZED_NAME_VAT)
+  @javax.annotation.Nullable
+  private String vat;
+
   public EquivalentAdjustmentItemInput() {
   }
 
@@ -444,6 +449,25 @@ public class EquivalentAdjustmentItemInput {
     this.mandator = mandator;
   }
 
+
+  public EquivalentAdjustmentItemInput vat(@javax.annotation.Nullable String vat) {
+    this.vat = vat;
+    return this;
+  }
+
+  /**
+   * Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;.
+   * @return vat
+   */
+  @javax.annotation.Nullable
+  public String getVat() {
+    return vat;
+  }
+
+  public void setVat(@javax.annotation.Nullable String vat) {
+    this.vat = vat;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -513,13 +537,14 @@ public class EquivalentAdjustmentItemInput {
         Objects.equals(this.brand, equivalentAdjustmentItemInput.brand) &&
         Objects.equals(this.model, equivalentAdjustmentItemInput.model) &&
         Objects.equals(this.income, equivalentAdjustmentItemInput.income) &&
-        Objects.equals(this.mandator, equivalentAdjustmentItemInput.mandator)&&
+        Objects.equals(this.mandator, equivalentAdjustmentItemInput.mandator) &&
+        Objects.equals(this.vat, equivalentAdjustmentItemInput.vat)&&
         Objects.equals(this.additionalProperties, equivalentAdjustmentItemInput.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productId, code, description, unit, quantity, unitPrice, taxes, discounts, charges, freeOfCharge, standardCode, brand, model, income, mandator, additionalProperties);
+    return Objects.hash(productId, code, description, unit, quantity, unitPrice, taxes, discounts, charges, freeOfCharge, standardCode, brand, model, income, mandator, vat, additionalProperties);
   }
 
   @Override
@@ -541,6 +566,7 @@ public class EquivalentAdjustmentItemInput {
     sb.append("    model: ").append(toIndentedString(model)).append("\n");
     sb.append("    income: ").append(toIndentedString(income)).append("\n");
     sb.append("    mandator: ").append(toIndentedString(mandator)).append("\n");
+    sb.append("    vat: ").append(toIndentedString(vat)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -560,7 +586,7 @@ public class EquivalentAdjustmentItemInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "free_of_charge", "standard_code", "brand", "model", "income", "mandator"));
+    openapiFields = new HashSet<String>(Arrays.asList("product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "free_of_charge", "standard_code", "brand", "model", "income", "mandator", "vat"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -659,6 +685,9 @@ public class EquivalentAdjustmentItemInput {
       // validate the optional field `mandator`
       if (jsonObj.get("mandator") != null && !jsonObj.get("mandator").isJsonNull()) {
         ItemMandator.validateJsonElement(jsonObj.get("mandator"));
+      }
+      if ((jsonObj.get("vat") != null && !jsonObj.get("vat").isJsonNull()) && !jsonObj.get("vat").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `vat` to be a primitive type in the JSON string but got `%s`", jsonObj.get("vat").toString()));
       }
   }
 

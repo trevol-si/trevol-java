@@ -114,6 +114,11 @@ public class SupportItem {
   @javax.annotation.Nullable
   private LocalDate purchaseDate;
 
+  public static final String SERIALIZED_NAME_VAT = "vat";
+  @SerializedName(SERIALIZED_NAME_VAT)
+  @javax.annotation.Nullable
+  private String vat;
+
   public SupportItem() {
   }
 
@@ -357,6 +362,25 @@ public class SupportItem {
     this.purchaseDate = purchaseDate;
   }
 
+
+  public SupportItem vat(@javax.annotation.Nullable String vat) {
+    this.vat = vat;
+    return this;
+  }
+
+  /**
+   * Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;.
+   * @return vat
+   */
+  @javax.annotation.Nullable
+  public String getVat() {
+    return vat;
+  }
+
+  public void setVat(@javax.annotation.Nullable String vat) {
+    this.vat = vat;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -422,13 +446,14 @@ public class SupportItem {
         Objects.equals(this.charges, supportItem.charges) &&
         Objects.equals(this.withholdings, supportItem.withholdings) &&
         Objects.equals(this.standardCode, supportItem.standardCode) &&
-        Objects.equals(this.purchaseDate, supportItem.purchaseDate)&&
+        Objects.equals(this.purchaseDate, supportItem.purchaseDate) &&
+        Objects.equals(this.vat, supportItem.vat)&&
         Objects.equals(this.additionalProperties, supportItem.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, description, unit, quantity, unitPrice, taxes, discounts, charges, withholdings, standardCode, purchaseDate, additionalProperties);
+    return Objects.hash(code, description, unit, quantity, unitPrice, taxes, discounts, charges, withholdings, standardCode, purchaseDate, vat, additionalProperties);
   }
 
   @Override
@@ -446,6 +471,7 @@ public class SupportItem {
     sb.append("    withholdings: ").append(toIndentedString(withholdings)).append("\n");
     sb.append("    standardCode: ").append(toIndentedString(standardCode)).append("\n");
     sb.append("    purchaseDate: ").append(toIndentedString(purchaseDate)).append("\n");
+    sb.append("    vat: ").append(toIndentedString(vat)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -465,7 +491,7 @@ public class SupportItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "standard_code", "purchase_date"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "standard_code", "purchase_date", "vat"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("description", "quantity", "unit_price"));
@@ -565,6 +591,9 @@ public class SupportItem {
       // validate the optional field `standard_code`
       if (jsonObj.get("standard_code") != null && !jsonObj.get("standard_code").isJsonNull()) {
         StandardCode.validateJsonElement(jsonObj.get("standard_code"));
+      }
+      if ((jsonObj.get("vat") != null && !jsonObj.get("vat").isJsonNull()) && !jsonObj.get("vat").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `vat` to be a primitive type in the JSON string but got `%s`", jsonObj.get("vat").toString()));
       }
   }
 

@@ -196,6 +196,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.DianSyncList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.Document.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.DocumentEventData.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.DocumentFileUrls.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.DocumentReference.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.DocumentTotals.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.DocumentTotalsCurrency.CustomTypeAdapterFactory());
@@ -263,9 +264,12 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.InvoiceContingencyInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.InvoiceContingencyPaperDocument.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.InvoiceContingencyRelatedDocument.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.InvoiceCreditNoteInput.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.InvoiceCreditNoteLine.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.InvoiceInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.InvoiceList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.InvoiceReference.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.InvoiceVoidInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.Item.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.ItemAllowance.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.ItemConsignment.CustomTypeAdapterFactory());
@@ -317,6 +321,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.PayrollEmployer.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.PayrollEpctvBonus.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.PayrollEventData.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.PayrollFileUrls.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.PayrollFiles.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.PayrollInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.PayrollLeaves.CustomTypeAdapterFactory());
@@ -364,8 +369,11 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.ProblemFinding.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.ProductList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.PublicServicesExtension.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.RadianActionInput.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.RadianClaimInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.RadianEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.RadianEventData.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.RadianEventFileUrls.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.RadianEventInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.RadianEventInvoice.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.RadianEventList.CustomTypeAdapterFactory());
@@ -402,6 +410,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.SupportDocumentAdjustmentList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.SupportDocumentDelivery.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.SupportDocumentEventData.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.SupportDocumentFileUrls.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.SupportDocumentInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.SupportDocumentList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.SupportDocumentReference.CustomTypeAdapterFactory());
@@ -410,6 +419,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.SupportItemTax.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.SupportItemWithholding.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.TacitAcceptance.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.TacitAcceptanceInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.TacitAcceptanceRule.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.TaxCoverage.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.TaxLine.CustomTypeAdapterFactory());

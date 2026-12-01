@@ -74,7 +74,7 @@ public class Item {
 
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private String description;
 
   public static final String SERIALIZED_NAME_UNIT = "unit";
@@ -84,12 +84,12 @@ public class Item {
 
   public static final String SERIALIZED_NAME_QUANTITY = "quantity";
   @SerializedName(SERIALIZED_NAME_QUANTITY)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private String quantity;
 
   public static final String SERIALIZED_NAME_UNIT_PRICE = "unit_price";
   @SerializedName(SERIALIZED_NAME_UNIT_PRICE)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private String unitPrice;
 
   public static final String SERIALIZED_NAME_TAXES = "taxes";
@@ -142,10 +142,62 @@ public class Item {
   @javax.annotation.Nullable
   private String aiuContract;
 
+  /**
+   * Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas.
+   */
+  @JsonAdapter(IncomeEnum.Adapter.class)
+  public enum IncomeEnum {
+    OWN("own"),
+    
+    THIRD_PARTY("third_party");
+
+    private String value;
+
+    IncomeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static IncomeEnum fromValue(String value) {
+      for (IncomeEnum b : IncomeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<IncomeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final IncomeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public IncomeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return IncomeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      IncomeEnum.fromValue(value);
+    }
+  }
+
   public static final String SERIALIZED_NAME_INCOME = "income";
   @SerializedName(SERIALIZED_NAME_INCOME)
   @javax.annotation.Nullable
-  private String income;
+  private IncomeEnum income;
 
   public static final String SERIALIZED_NAME_MANDATOR = "mandator";
   @SerializedName(SERIALIZED_NAME_MANDATOR)
@@ -166,6 +218,11 @@ public class Item {
   @SerializedName(SERIALIZED_NAME_PROPERTIES)
   @javax.annotation.Nullable
   private List<ItemProperty> properties;
+
+  public static final String SERIALIZED_NAME_VAT = "vat";
+  @SerializedName(SERIALIZED_NAME_VAT)
+  @javax.annotation.Nullable
+  private String vat;
 
   public Item() {
   }
@@ -208,7 +265,7 @@ public class Item {
   }
 
 
-  public Item description(@javax.annotation.Nullable String description) {
+  public Item description(@javax.annotation.Nonnull String description) {
     this.description = description;
     return this;
   }
@@ -217,12 +274,12 @@ public class Item {
    * Get description
    * @return description
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public String getDescription() {
     return description;
   }
 
-  public void setDescription(@javax.annotation.Nullable String description) {
+  public void setDescription(@javax.annotation.Nonnull String description) {
     this.description = description;
   }
 
@@ -246,7 +303,7 @@ public class Item {
   }
 
 
-  public Item quantity(@javax.annotation.Nullable String quantity) {
+  public Item quantity(@javax.annotation.Nonnull String quantity) {
     this.quantity = quantity;
     return this;
   }
@@ -255,17 +312,17 @@ public class Item {
    * Número o texto decimal con punto («150000.50»).
    * @return quantity
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public String getQuantity() {
     return quantity;
   }
 
-  public void setQuantity(@javax.annotation.Nullable String quantity) {
+  public void setQuantity(@javax.annotation.Nonnull String quantity) {
     this.quantity = quantity;
   }
 
 
-  public Item unitPrice(@javax.annotation.Nullable String unitPrice) {
+  public Item unitPrice(@javax.annotation.Nonnull String unitPrice) {
     this.unitPrice = unitPrice;
     return this;
   }
@@ -274,12 +331,12 @@ public class Item {
    * Precio unitario SIN impuestos.
    * @return unitPrice
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public String getUnitPrice() {
     return unitPrice;
   }
 
-  public void setUnitPrice(@javax.annotation.Nullable String unitPrice) {
+  public void setUnitPrice(@javax.annotation.Nonnull String unitPrice) {
     this.unitPrice = unitPrice;
   }
 
@@ -506,21 +563,21 @@ public class Item {
   }
 
 
-  public Item income(@javax.annotation.Nullable String income) {
+  public Item income(@javax.annotation.Nullable IncomeEnum income) {
     this.income = income;
     return this;
   }
 
   /**
-   * Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas. Valores conocidos: &#x60;own&#x60;, &#x60;third_party&#x60;.
+   * Mandatos (11): \&quot;own\&quot; (por defecto) o \&quot;third_party\&quot; (con &#x60;mandator&#x60;). Solo en facturas.
    * @return income
    */
   @javax.annotation.Nullable
-  public String getIncome() {
+  public IncomeEnum getIncome() {
     return income;
   }
 
-  public void setIncome(@javax.annotation.Nullable String income) {
+  public void setIncome(@javax.annotation.Nullable IncomeEnum income) {
     this.income = income;
   }
 
@@ -608,6 +665,25 @@ public class Item {
     this.properties = properties;
   }
 
+
+  public Item vat(@javax.annotation.Nullable String vat) {
+    this.vat = vat;
+    return this;
+  }
+
+  /**
+   * Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;.
+   * @return vat
+   */
+  @javax.annotation.Nullable
+  public String getVat() {
+    return vat;
+  }
+
+  public void setVat(@javax.annotation.Nullable String vat) {
+    this.vat = vat;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -683,13 +759,14 @@ public class Item {
         Objects.equals(this.mandator, item.mandator) &&
         Objects.equals(this.consignment, item.consignment) &&
         Objects.equals(this.notary, item.notary) &&
-        Objects.equals(this.properties, item.properties)&&
+        Objects.equals(this.properties, item.properties) &&
+        Objects.equals(this.vat, item.vat)&&
         Objects.equals(this.additionalProperties, item.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productId, code, description, unit, quantity, unitPrice, taxes, discounts, charges, withholdings, freeOfCharge, standardCode, brand, model, aiu, aiuContract, income, mandator, consignment, notary, properties, additionalProperties);
+    return Objects.hash(productId, code, description, unit, quantity, unitPrice, taxes, discounts, charges, withholdings, freeOfCharge, standardCode, brand, model, aiu, aiuContract, income, mandator, consignment, notary, properties, vat, additionalProperties);
   }
 
   @Override
@@ -717,6 +794,7 @@ public class Item {
     sb.append("    consignment: ").append(toIndentedString(consignment)).append("\n");
     sb.append("    notary: ").append(toIndentedString(notary)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    vat: ").append(toIndentedString(vat)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -736,10 +814,10 @@ public class Item {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "aiu", "aiu_contract", "income", "mandator", "consignment", "notary", "properties"));
+    openapiFields = new HashSet<String>(Arrays.asList("product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "aiu", "aiu_contract", "income", "mandator", "consignment", "notary", "properties", "vat"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("description", "quantity", "unit_price"));
   }
 
   /**
@@ -754,6 +832,13 @@ public class Item {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in Item is not found in the empty JSON string", Item.openapiRequiredFields.toString()));
         }
       }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : Item.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        }
+      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("product_id") != null && !jsonObj.get("product_id").isJsonNull()) && !jsonObj.get("product_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `product_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("product_id").toString()));
@@ -761,16 +846,16 @@ public class Item {
       if ((jsonObj.get("code") != null && !jsonObj.get("code").isJsonNull()) && !jsonObj.get("code").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("code").toString()));
       }
-      if ((jsonObj.get("description") != null && !jsonObj.get("description").isJsonNull()) && !jsonObj.get("description").isJsonPrimitive()) {
+      if (!jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
       }
       if ((jsonObj.get("unit") != null && !jsonObj.get("unit").isJsonNull()) && !jsonObj.get("unit").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `unit` to be a primitive type in the JSON string but got `%s`", jsonObj.get("unit").toString()));
       }
-      if ((jsonObj.get("quantity") != null && !jsonObj.get("quantity").isJsonNull()) && !jsonObj.get("quantity").isJsonPrimitive()) {
+      if (!jsonObj.get("quantity").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `quantity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("quantity").toString()));
       }
-      if ((jsonObj.get("unit_price") != null && !jsonObj.get("unit_price").isJsonNull()) && !jsonObj.get("unit_price").isJsonPrimitive()) {
+      if (!jsonObj.get("unit_price").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `unit_price` to be a primitive type in the JSON string but got `%s`", jsonObj.get("unit_price").toString()));
       }
       if (jsonObj.get("taxes") != null && !jsonObj.get("taxes").isJsonNull()) {
@@ -852,6 +937,10 @@ public class Item {
       if ((jsonObj.get("income") != null && !jsonObj.get("income").isJsonNull()) && !jsonObj.get("income").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `income` to be a primitive type in the JSON string but got `%s`", jsonObj.get("income").toString()));
       }
+      // validate the optional field `income`
+      if (jsonObj.get("income") != null && !jsonObj.get("income").isJsonNull()) {
+        IncomeEnum.validateJsonElement(jsonObj.get("income"));
+      }
       // validate the optional field `mandator`
       if (jsonObj.get("mandator") != null && !jsonObj.get("mandator").isJsonNull()) {
         ItemMandator.validateJsonElement(jsonObj.get("mandator"));
@@ -877,6 +966,9 @@ public class Item {
             ItemProperty.validateJsonElement(jsonArrayproperties.get(i));
           };
         }
+      }
+      if ((jsonObj.get("vat") != null && !jsonObj.get("vat").isJsonNull()) && !jsonObj.get("vat").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `vat` to be a primitive type in the JSON string but got `%s`", jsonObj.get("vat").toString()));
       }
   }
 

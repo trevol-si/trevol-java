@@ -175,7 +175,7 @@ public class PayrollAdjustmentsApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcorrectPayrollAdjustmentRequest
          */
         public APIcorrectPayrollAdjustmentRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -265,7 +265,7 @@ public class PayrollAdjustmentsApi {
 
     /**
      * Corregir una nota de ajuste de nómina rechazada (mismo número) y reenviarla
-     * Corrige una nota de ajuste rechazada con el **mismo número** y la vuelve a enviar.  Solo si el documento está &#x60;rejected&#x60;, &#x60;error&#x60; o &#x60;pending&#x60;. Uno &#x60;accepted&#x60; no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es &#x60;409 invalid_state&#x60;: espera el resultado. El &#x60;external_id&#x60; y la numeración no se cambian. Pide &#x60;Idempotency-Key&#x60;.
+     * Corrige una nota de ajuste rechazada con el **mismo número** y la vuelve a enviar.  Solo si el documento está &#x60;rejected&#x60;, &#x60;error&#x60; o &#x60;pending&#x60;. Uno &#x60;accepted&#x60; no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es &#x60;409 invalid_state&#x60;: espera el resultado. El &#x60;external_id&#x60; y la numeración no se cambian. &#x60;Idempotency-Key&#x60; opcional.
      * @param id  (required)
      * @param payrollAdjustmentInput  (required)
      * @return APIcorrectPayrollAdjustmentRequest
@@ -372,7 +372,7 @@ public class PayrollAdjustmentsApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcreatePayrollAdjustmentRequest
          */
         public APIcreatePayrollAdjustmentRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -478,7 +478,7 @@ public class PayrollAdjustmentsApi {
 
     /**
      * Emitir una nota de ajuste de nómina
-     * Emite la **nota de ajuste de nómina electrónica** (103). &#x60;type: \&quot;replace\&quot;&#x60; (Reemplazar) lleva la nómina completa corregida; &#x60;type: \&quot;delete\&quot;&#x60; (Eliminar) solo el predecesor y las notas. El &#x60;predecessor&#x60; es una nómina de Trevol (&#x60;pr_…&#x60; o &#x60;pra_…&#x60;, validada) o una de otra plataforma (&#x60;number&#x60;, &#x60;cune&#x60;, &#x60;issue_date&#x60;); es de la misma empresa y ambiente de la llave, del mismo trabajador, y el último de su cadena. Una nómina eliminada no se ajusta.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+     * Emite la **nota de ajuste de nómina electrónica** (103). &#x60;type: \&quot;replace\&quot;&#x60; (Reemplazar) lleva la nómina completa corregida; &#x60;type: \&quot;delete\&quot;&#x60; (Eliminar) solo el predecesor y las notas. El &#x60;predecessor&#x60; es una nómina de Trevol (&#x60;pr_…&#x60; o &#x60;pra_…&#x60;, validada) o una de otra plataforma (&#x60;number&#x60;, &#x60;cune&#x60;, &#x60;issue_date&#x60;); es de la misma empresa y ambiente de la llave, del mismo trabajador, y el último de su cadena. Una nómina eliminada no se ajusta.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
      * @param payrollAdjustmentInput  (required)
      * @return APIcreatePayrollAdjustmentRequest
      * @http.response.details

@@ -30,6 +30,7 @@ import si.trevol.generado.model.PayrollDeductions;
 import si.trevol.generado.model.PayrollEarnings;
 import si.trevol.generado.model.PayrollEmployee;
 import si.trevol.generado.model.PayrollEmployer;
+import si.trevol.generado.model.PayrollFileUrls;
 import si.trevol.generado.model.PayrollFiles;
 import si.trevol.generado.model.PayrollNovelty;
 import si.trevol.generado.model.PayrollPayment;
@@ -220,6 +221,11 @@ public class Payroll {
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
   @javax.annotation.Nullable
   private OffsetDateTime updatedAt;
+
+  public static final String SERIALIZED_NAME_FILE_URLS = "file_urls";
+  @SerializedName(SERIALIZED_NAME_FILE_URLS)
+  @javax.annotation.Nullable
+  private PayrollFileUrls fileUrls;
 
   public Payroll() {
   }
@@ -828,6 +834,25 @@ public class Payroll {
     this.updatedAt = updatedAt;
   }
 
+
+  public Payroll fileUrls(@javax.annotation.Nullable PayrollFileUrls fileUrls) {
+    this.fileUrls = fileUrls;
+    return this;
+  }
+
+  /**
+   * La URL de cada archivo (la misma ruta &#x60;GET …/{id}/{archivo}&#x60;, con tu llave), o &#x60;null&#x60; mientras la DIAN no lo valida.
+   * @return fileUrls
+   */
+  @javax.annotation.Nullable
+  public PayrollFileUrls getFileUrls() {
+    return fileUrls;
+  }
+
+  public void setFileUrls(@javax.annotation.Nullable PayrollFileUrls fileUrls) {
+    this.fileUrls = fileUrls;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -913,13 +938,14 @@ public class Payroll {
         Objects.equals(this.dian, payroll.dian) &&
         Objects.equals(this.files, payroll.files) &&
         Objects.equals(this.createdAt, payroll.createdAt) &&
-        Objects.equals(this.updatedAt, payroll.updatedAt)&&
+        Objects.equals(this.updatedAt, payroll.updatedAt) &&
+        Objects.equals(this.fileUrls, payroll.fileUrls)&&
         Objects.equals(this.additionalProperties, payroll.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, _object, environment, status, number, prefix, externalId, origin, cune, qr, issuedAt, submission, period, payPeriod, currency, exchangeRate, novelty, notes, employee, payment, paymentDates, earnings, deductions, rounding, generationPlace, employer, totals, dian, files, createdAt, updatedAt, additionalProperties);
+    return Objects.hash(id, _object, environment, status, number, prefix, externalId, origin, cune, qr, issuedAt, submission, period, payPeriod, currency, exchangeRate, novelty, notes, employee, payment, paymentDates, earnings, deductions, rounding, generationPlace, employer, totals, dian, files, createdAt, updatedAt, fileUrls, additionalProperties);
   }
 
   @Override
@@ -957,6 +983,7 @@ public class Payroll {
     sb.append("    files: ").append(toIndentedString(files)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    fileUrls: ").append(toIndentedString(fileUrls)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -976,7 +1003,7 @@ public class Payroll {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "object", "environment", "status", "number", "prefix", "external_id", "origin", "cune", "qr", "issued_at", "submission", "period", "pay_period", "currency", "exchange_rate", "novelty", "notes", "employee", "payment", "payment_dates", "earnings", "deductions", "rounding", "generation_place", "employer", "totals", "dian", "files", "created_at", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "object", "environment", "status", "number", "prefix", "external_id", "origin", "cune", "qr", "issued_at", "submission", "period", "pay_period", "currency", "exchange_rate", "novelty", "notes", "employee", "payment", "payment_dates", "earnings", "deductions", "rounding", "generation_place", "employer", "totals", "dian", "files", "created_at", "updated_at", "file_urls"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1091,6 +1118,10 @@ public class Payroll {
       // validate the optional field `files`
       if (jsonObj.get("files") != null && !jsonObj.get("files").isJsonNull()) {
         PayrollFiles.validateJsonElement(jsonObj.get("files"));
+      }
+      // validate the optional field `file_urls`
+      if (jsonObj.get("file_urls") != null && !jsonObj.get("file_urls").isJsonNull()) {
+        PayrollFileUrls.validateJsonElement(jsonObj.get("file_urls"));
       }
   }
 

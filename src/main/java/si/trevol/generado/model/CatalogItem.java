@@ -167,6 +167,11 @@ public class CatalogItem {
   @javax.annotation.Nullable
   private List<ItemProperty> properties;
 
+  public static final String SERIALIZED_NAME_VAT = "vat";
+  @SerializedName(SERIALIZED_NAME_VAT)
+  @javax.annotation.Nullable
+  private String vat;
+
   public CatalogItem() {
   }
 
@@ -608,6 +613,25 @@ public class CatalogItem {
     this.properties = properties;
   }
 
+
+  public CatalogItem vat(@javax.annotation.Nullable String vat) {
+    this.vat = vat;
+    return this;
+  }
+
+  /**
+   * Atajo del IVA: &#x60;\&quot;vat\&quot;: 19&#x60; es lo mismo que &#x60;\&quot;taxes\&quot;: [{\&quot;code\&quot;: \&quot;01\&quot;, \&quot;rate\&quot;: 19}]&#x60; (19, 5 o 0). Se suma a los demás impuestos de &#x60;taxes&#x60;; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en &#x60;taxes&#x60;.
+   * @return vat
+   */
+  @javax.annotation.Nullable
+  public String getVat() {
+    return vat;
+  }
+
+  public void setVat(@javax.annotation.Nullable String vat) {
+    this.vat = vat;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -683,13 +707,14 @@ public class CatalogItem {
         Objects.equals(this.mandator, catalogItem.mandator) &&
         Objects.equals(this.consignment, catalogItem.consignment) &&
         Objects.equals(this.notary, catalogItem.notary) &&
-        Objects.equals(this.properties, catalogItem.properties)&&
+        Objects.equals(this.properties, catalogItem.properties) &&
+        Objects.equals(this.vat, catalogItem.vat)&&
         Objects.equals(this.additionalProperties, catalogItem.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(productId, code, description, unit, quantity, unitPrice, taxes, discounts, charges, withholdings, freeOfCharge, standardCode, brand, model, aiu, aiuContract, income, mandator, consignment, notary, properties, additionalProperties);
+    return Objects.hash(productId, code, description, unit, quantity, unitPrice, taxes, discounts, charges, withholdings, freeOfCharge, standardCode, brand, model, aiu, aiuContract, income, mandator, consignment, notary, properties, vat, additionalProperties);
   }
 
   @Override
@@ -717,6 +742,7 @@ public class CatalogItem {
     sb.append("    consignment: ").append(toIndentedString(consignment)).append("\n");
     sb.append("    notary: ").append(toIndentedString(notary)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    vat: ").append(toIndentedString(vat)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -736,7 +762,7 @@ public class CatalogItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "aiu", "aiu_contract", "income", "mandator", "consignment", "notary", "properties"));
+    openapiFields = new HashSet<String>(Arrays.asList("product_id", "code", "description", "unit", "quantity", "unit_price", "taxes", "discounts", "charges", "withholdings", "free_of_charge", "standard_code", "brand", "model", "aiu", "aiu_contract", "income", "mandator", "consignment", "notary", "properties", "vat"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -877,6 +903,9 @@ public class CatalogItem {
             ItemProperty.validateJsonElement(jsonArrayproperties.get(i));
           };
         }
+      }
+      if ((jsonObj.get("vat") != null && !jsonObj.get("vat").isJsonNull()) && !jsonObj.get("vat").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `vat` to be a primitive type in the JSON string but got `%s`", jsonObj.get("vat").toString()));
       }
   }
 

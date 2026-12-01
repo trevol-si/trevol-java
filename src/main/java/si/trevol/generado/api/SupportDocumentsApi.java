@@ -175,7 +175,7 @@ public class SupportDocumentsApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcorrectSupportDocumentRequest
          */
         public APIcorrectSupportDocumentRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -261,7 +261,7 @@ public class SupportDocumentsApi {
 
     /**
      * Corregir un documento soporte rechazado (mismo número) y reenviarlo
-     * Corrige un documento soporte rechazado con el **mismo número** y lo vuelve a enviar.  Solo si el documento está &#x60;rejected&#x60;, &#x60;error&#x60; o &#x60;pending&#x60;. Uno &#x60;accepted&#x60; no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es &#x60;409 invalid_state&#x60;: espera el resultado. El &#x60;external_id&#x60; y la numeración no se cambian. Pide &#x60;Idempotency-Key&#x60;.
+     * Corrige un documento soporte rechazado con el **mismo número** y lo vuelve a enviar.  Solo si el documento está &#x60;rejected&#x60;, &#x60;error&#x60; o &#x60;pending&#x60;. Uno &#x60;accepted&#x60; no se corrige (se ajusta con una nota) y uno que la DIAN todavía verifica es &#x60;409 invalid_state&#x60;: espera el resultado. El &#x60;external_id&#x60; y la numeración no se cambian. &#x60;Idempotency-Key&#x60; opcional.
      * @param id  (required)
      * @param supportDocumentInput  (required)
      * @return APIcorrectSupportDocumentRequest
@@ -367,7 +367,7 @@ public class SupportDocumentsApi {
 
         /**
          * Set idempotencyKey
-         * @param idempotencyKey Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días). (optional)
+         * @param idempotencyKey Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave. (optional)
          * @return APIcreateSupportDocumentRequest
          */
         public APIcreateSupportDocumentRequest idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
@@ -469,7 +469,7 @@ public class SupportDocumentsApi {
 
     /**
      * Emitir un documento soporte
-     * Genera un **documento soporte** (tipo 05): el respaldo de una compra a quien no está obligado a facturar (una persona natural, un campesino, un proveedor del exterior). Trevol valida a fondo ANTES de reservar un número, numera con el rango de documento soporte vigente más nuevo (o el del prefijo de &#x60;numbering&#x60;), firma con el certificado de la empresa y lo manda a la DIAN. **Se genera, no se expide**: no hay PDF, ZIP ni correo; el XML y la respuesta de la DIAN se descargan en las dos versiones. La empresa necesita su software registrado ante la DIAN (&#x60;company_not_enabled&#x60; con &#x60;reason: missing_software&#x60;) y un rango vigente con números libres (&#x60;numbering_unavailable&#x60;, &#x60;no_resolution&#x60;). La &#x60;purchase_date&#x60; de cada línea no puede ser posterior a hoy (DSFC02b/c). Cuenta como documento de facturación en el cobro.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. Pide &#x60;Idempotency-Key&#x60;: repetir la misma devuelve lo mismo sin enviar nada.
+     * Genera un **documento soporte** (tipo 05): el respaldo de una compra a quien no está obligado a facturar (una persona natural, un campesino, un proveedor del exterior). Trevol valida a fondo ANTES de reservar un número, numera con el rango de documento soporte vigente más nuevo (o el del prefijo de &#x60;numbering&#x60;), firma con el certificado de la empresa y lo manda a la DIAN. **Se genera, no se expide**: no hay PDF, ZIP ni correo; el XML y la respuesta de la DIAN se descargan en las dos versiones. La empresa necesita su software registrado ante la DIAN (&#x60;company_not_enabled&#x60; con &#x60;reason: missing_software&#x60;) y un rango vigente con números libres (&#x60;numbering_unavailable&#x60;, &#x60;no_resolution&#x60;). La &#x60;purchase_date&#x60; de cada línea no puede ser posterior a hoy (DSFC02b/c). Cuenta como documento de facturación en el cobro.  **Respuestas.** &#x60;201&#x60; la DIAN lo validó (&#x60;status: accepted&#x60;). &#x60;202&#x60; solo en la versión 2026-10-22: la DIAN no contestó (&#x60;processing&#x60;), otra petición lo está enviando (&#x60;sending&#x60;) o, en habilitación, el set de pruebas todavía lo valida (&#x60;validating&#x60;, en las dos versiones); trae &#x60;Location&#x60; y &#x60;Retry-After&#x60;, y el resultado llega por GET y por webhook: **no crees otro documento para la misma operación**. &#x60;422&#x60; &#x60;validation_error&#x60; (se revisó a fondo ANTES de reservar: no se gastó el número, y &#x60;errors[]&#x60; dice el campo), &#x60;dian_rejected&#x60; (con &#x60;document&#x60; y las reglas traducidas; corrige con &#x60;PUT&#x60; y el mismo número), &#x60;company_not_enabled&#x60; o &#x60;numbering_unavailable&#x60; (con &#x60;reason&#x60;). &#x60;402&#x60; &#x60;insufficient_balance&#x60; (producción sin saldo: queda &#x60;pending&#x60; con su número). &#x60;409&#x60; &#x60;external_id_in_use&#x60; o &#x60;duplicate_document&#x60; (con &#x60;existing_id&#x60;). &#x60;503&#x60; &#x60;dian_unavailable&#x60; en la 2026-10-21. **Reintentos:** manda tu &#x60;external_id&#x60;; repetir el pedido con el mismo &#x60;external_id&#x60; y el mismo cuerpo devuelve el mismo documento sin enviar nada (con otro cuerpo, &#x60;409 external_id_in_use&#x60;). &#x60;Idempotency-Key&#x60; es opcional.
      * @param supportDocumentInput  (required)
      * @return APIcreateSupportDocumentRequest
      * @http.response.details

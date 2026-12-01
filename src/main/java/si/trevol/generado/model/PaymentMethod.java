@@ -70,7 +70,7 @@ public class PaymentMethod {
   }
 
   /**
-   * Código (texto).
+   * Código (texto). También su nombre: &#x60;undefined&#x60; (1), &#x60;cash&#x60; (10), &#x60;check&#x60; (20), &#x60;bank_deposit&#x60; (42), &#x60;transfer&#x60; (47), &#x60;credit_card&#x60; (48), &#x60;debit_card&#x60; (49), &#x60;digital_wallet&#x60; (98), &#x60;other&#x60; (ZZZ).
    * @return code
    */
   @javax.annotation.Nonnull

@@ -62,13 +62,13 @@ import java.util.Set;
 import si.trevol.generado.JSON;
 
 /**
- * El cuerpo de &#x60;POST /v1/invoices&#x60; (los campos y las reglas de InvoiceInput) más su &#x60;idempotency_key&#x60;. Sin &#x60;contingency&#x60; (la 03 va sola). Cada factura puede elegir su numeración con &#x60;numbering&#x60;; si no sirve, esa factura queda &#x60;failed&#x60; sin numerarse.
+ * El cuerpo de &#x60;POST /v1/invoices&#x60; (los campos y las reglas de InvoiceInput) y, si quieres, su &#x60;idempotency_key&#x60;. Sin &#x60;contingency&#x60; (la 03 va sola). Cada factura puede elegir su numeración con &#x60;numbering&#x60;; si no sirve, esa factura queda &#x60;failed&#x60; sin numerarse.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class InvoiceBatchInvoiceInput {
   public static final String SERIALIZED_NAME_IDEMPOTENCY_KEY = "idempotency_key";
   @SerializedName(SERIALIZED_NAME_IDEMPOTENCY_KEY)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String idempotencyKey;
 
   public static final String SERIALIZED_NAME_EXTERNAL_ID = "external_id";
@@ -179,21 +179,21 @@ public class InvoiceBatchInvoiceInput {
   public InvoiceBatchInvoiceInput() {
   }
 
-  public InvoiceBatchInvoiceInput idempotencyKey(@javax.annotation.Nonnull String idempotencyKey) {
+  public InvoiceBatchInvoiceInput idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
     this.idempotencyKey = idempotencyKey;
     return this;
   }
 
   /**
-   * La Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices): única en el lote y distinta de la del lote.
+   * Opcional: la Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices), única en el lote y distinta de la del lote. Sin ella, la factura usa su &#x60;external_id&#x60; como clave (como POST /v1/invoices).
    * @return idempotencyKey
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getIdempotencyKey() {
     return idempotencyKey;
   }
 
-  public void setIdempotencyKey(@javax.annotation.Nonnull String idempotencyKey) {
+  public void setIdempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
     this.idempotencyKey = idempotencyKey;
   }
 
@@ -769,7 +769,7 @@ public class InvoiceBatchInvoiceInput {
     openapiFields = new HashSet<String>(Arrays.asList("idempotency_key", "external_id", "customer", "items", "payment", "notes", "period", "references", "allowance_charges", "prepayments", "withholdings", "rounding", "document_type", "operation_type", "currency", "cop_totals", "delivery_terms", "shipment", "due_diligence", "interoperability", "numbering", "pdf_design_id"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("idempotency_key", "items"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("items"));
   }
 
   /**
@@ -792,7 +792,7 @@ public class InvoiceBatchInvoiceInput {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("idempotency_key").isJsonPrimitive()) {
+      if ((jsonObj.get("idempotency_key") != null && !jsonObj.get("idempotency_key").isJsonNull()) && !jsonObj.get("idempotency_key").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `idempotency_key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("idempotency_key").toString()));
       }
       if ((jsonObj.get("external_id") != null && !jsonObj.get("external_id").isJsonNull()) && !jsonObj.get("external_id").isJsonPrimitive()) {
