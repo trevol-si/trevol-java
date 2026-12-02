@@ -263,7 +263,7 @@ public class ReportRunsApi {
 
     /**
      * Pedir un reporte asíncrono (periodos grandes)
-     * El archivo de &#x60;GET /v1/reports/documents&#x60;, generado en segundo plano: hasta 366 días y 250.000 documentos. &#x60;202&#x60; con el &#x60;report_run&#x60;; cuando esté listo llega &#x60;report.ready&#x60; (o &#x60;report.failed&#x60;) y el archivo se pide con &#x60;GET /v1/report_runs/{id}/file&#x60; (dura 24 horas). Exige &#x60;Idempotency-Key&#x60;. Cualquier llave; no se cobra. Por empresa y ambiente: 2 en curso y 20 en 24 horas (429 con &#x60;limit: report_runs&#x60;).
+     * El archivo de &#x60;GET /v1/reports/documents&#x60;, generado en segundo plano: hasta 366 días y 250.000 documentos. &#x60;202&#x60; con el &#x60;report_run&#x60;; cuando esté listo llega &#x60;report.ready&#x60; (o &#x60;report.failed&#x60;) y el archivo se pide con &#x60;GET /v1/report_runs/{id}/file&#x60; (dura 24 horas). &#x60;Idempotency-Key&#x60; es opcional (con ella, repetir devuelve la misma corrida). Cualquier llave; no se cobra. Por empresa y ambiente: 2 en curso y 20 en 24 horas (429 con &#x60;limit: report_runs&#x60;).
      * @param reportRunInput  (required)
      * @return APIcreateReportRunRequest
      * @http.response.details
