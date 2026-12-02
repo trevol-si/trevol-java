@@ -128,7 +128,7 @@ public class DianSyncInput {
   }
 
   /**
-   * Desde (incluida), cualquier fecha: antes de 2015 la DIAN no tiene facturas electrónicas, así que una anterior empieza el 2015-01-01. Sin ella, 3 meses antes de hoy.
+   * Desde (incluida), cualquier fecha; a lo sumo un año (366 días) antes de &#x60;to&#x60;. Antes de 2015 la DIAN no tiene facturas electrónicas: una anterior empieza el 2015-01-01. Sin ella, 3 meses antes de hoy.
    * @return from
    */
   @javax.annotation.Nullable
