@@ -7,7 +7,7 @@ reintentos, errores, paginación, webhooks) vive fuera de esa carpeta.
 |---|---|
 | Generador | OpenAPI Generator 7.26.0 (`java`) |
 | Especificación | `especificacion/openapi.sdk.enums-abiertos.json` (variante 3.0.3 de `docs/api/openapi.json`, versión de la API 2026-11-28) |
-| sha256 de la especificación | `f11a4ce125ea4f164469e4b3ac6d098de6549be5a5f037bc90feebce8e592d1c` |
+| sha256 de la especificación | `0cb68692c223ef943276f8b677cd241602d5e80c7955eeec5beda4add652a65f` |
 | Configuración | `openapi-generator.yaml` |
 
 Regenerar (desde el monorepo de Trevol): `sdks/generar.sh java`. Comprobar que lo del repositorio es lo que sale de la

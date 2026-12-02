@@ -128,7 +128,7 @@ public class DianSyncInput {
   }
 
   /**
-   * Desde (incluida). Sin ella, 3 meses antes de hoy.
+   * Desde (incluida), a partir del 2020-01-01. Sin ella, 3 meses antes de hoy.
    * @return from
    */
   @javax.annotation.Nullable
