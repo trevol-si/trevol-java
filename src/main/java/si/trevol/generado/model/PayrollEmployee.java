@@ -245,7 +245,7 @@ public class PayrollEmployee {
   }
 
   /**
-   * Obligatorio (NIE047): la DIAN lo exige aunque la base no.
+   * Obligatorio (NIE047). Si el trabajador no tiene segundo apellido, envía \&quot;\&quot;: la DIAN acepta el valor vacío.
    * @return secondSurname
    */
   @javax.annotation.Nonnull

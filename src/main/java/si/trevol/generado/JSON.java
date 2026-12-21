@@ -106,6 +106,10 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.AccountApiKeyRevocation.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.AccountCompany.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.AccountCompanyApiKeyCounts.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.AccountCompanyDeletion.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.AccountCompanyDeletionBlocker.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.AccountCompanyDeletionPreview.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.AccountCompanyDeletionReason.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.AccountCompanyInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.AccountCompanyList.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new si.trevol.generado.model.AccountCompanyOnboarding.CustomTypeAdapterFactory());

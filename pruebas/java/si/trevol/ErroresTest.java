@@ -34,8 +34,8 @@ class ErroresTest {
     }
 
     @Test
-    void cubreLos49Code() {
-        assertEquals(49, codes().count()); // 40 + company_exists, key_limit_reached y company_limit_reached (llave de administración) + los 6 del diseño del PDF (0.4.0)
+    void cubreLos50Code() {
+        assertEquals(50, codes().count()); // 40 + company_exists, key_limit_reached y company_limit_reached (llave de administración) + los 6 del diseño del PDF (0.4.0) + deletion_outcome_changed (0.9.0)
     }
 
     @ParameterizedTest(name = "{1} → {0}")

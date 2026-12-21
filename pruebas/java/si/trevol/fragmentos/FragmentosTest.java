@@ -45,7 +45,7 @@ class FragmentosTest {
     @Test
     void laEstructura() throws IOException {
         List<String> ops = operaciones();
-        assertEquals(187, ops.size()); // 0.4.0: + 19; 0.6.0: + 2 (el PDF de la DIAN); 0.8.0: + 7 (los atajos de la factura y de RADIAN)
+        assertEquals(189, ops.size()); // 0.4.0: + 19; 0.6.0: + 2 (el PDF de la DIAN); 0.8.0: + 7 (los atajos de la factura y de RADIAN); 0.9.0: + 2 (eliminar una empresa)
         try (Stream<Path> s = Files.list(programas())) {
             List<String> archivos = s.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".java")).sorted().collect(Collectors.toList());
             assertEquals(ops.stream().map(o -> "Ejemplo" + Character.toUpperCase(o.charAt(0)) + o.substring(1) + ".java").sorted().collect(Collectors.toList()), archivos);
@@ -66,9 +66,9 @@ class FragmentosTest {
     }
 
     @Test
-    void lasOperacionesDeCuentaSonDiez() throws IOException {
+    void lasOperacionesDeCuentaSonDoce() throws IOException {
         Set<String> cuenta = operacionesDeCuenta();
-        assertEquals(10, cuenta.size());
+        assertEquals(12, cuenta.size());
         assertTrue(operaciones().containsAll(cuenta), cuenta.toString());
     }
 

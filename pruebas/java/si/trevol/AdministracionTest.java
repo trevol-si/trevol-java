@@ -240,6 +240,8 @@ class AdministracionTest {
                     () -> b.trevol.account().listAccountCompanies().execute(),
                     () -> b.trevol.account().createAccountCompany(AccountCompanyInput.fromJson("{\"nit\":\"900373427\"}")).execute(),
                     () -> b.trevol.account().retrieveAccountCompany(EMPRESA).execute(),
+                    () -> b.trevol.account().previewAccountCompanyDeletion(EMPRESA).execute(),
+                    () -> b.trevol.account().deleteAccountCompany(EMPRESA, "900373427").execute(),
                     () -> b.trevol.account().listAccountCompanyApiKeys(EMPRESA).execute(),
                     () -> b.trevol.account().createAccountCompanyApiKey(EMPRESA,
                             AccountApiKeyInput.fromJson("{\"name\":\"Facturación\",\"permissions\":\"read\"}")).execute(),
@@ -247,8 +249,8 @@ class AdministracionTest {
                     () -> b.trevol.account().listAccountDianDocuments().execute(),
                     () -> b.trevol.account().listAccountRadianEvents().execute(),
                     () -> b.trevol.account().listAccountRequests().execute());
-            assertEquals(10, llamadas.size());
-            assertEquals(10, Tablas.OPERACIONES.stream().filter(o -> "administracion".equals(o.llave)).count());
+            assertEquals(12, llamadas.size());
+            assertEquals(12, Tablas.OPERACIONES.stream().filter(o -> "administracion".equals(o.llave)).count());
             for (var llamada : llamadas) {
                 ConfigurationException e = assertThrows(ConfigurationException.class, llamada);
                 assertTrue(e.getMessage().contains("tva_test_") && e.getMessage().contains("tvl_"), e.getMessage());
@@ -307,7 +309,7 @@ class AdministracionTest {
             assertEquals(esperada, o.llave, o.operationId);
             assertEquals(o.llave, Transporte.llaveDe(o, o.ruta));
         }
-        assertEquals(10, Tablas.OPERACIONES.stream().filter(o -> "administracion".equals(o.llave)).count());
+        assertEquals(12, Tablas.OPERACIONES.stream().filter(o -> "administracion".equals(o.llave)).count());
         assertEquals("administracion", Transporte.llaveDe(null, "/account/algo_nuevo"));
         assertEquals("api_o_administracion", Transporte.llaveDe(null, "/accounting"));
         assertEquals("api_o_administracion", Transporte.llaveDe(null, "/algo_nuevo"));
@@ -317,12 +319,12 @@ class AdministracionTest {
     // --- El recurso account() ------------------------------------------------------------------------------------------------------------------
 
     @Test
-    void lasDiezOperacionesDeLaCuentaEstanEnAccount() throws Exception {
+    void lasDoceOperacionesDeLaCuentaEstanEnAccount() throws Exception {
         Trevol t = Trevol.builder().apiKey(TVA_TEST).build();
         assertNotNull(t.account());
         List<String> ops = Tablas.OPERACIONES.stream().filter(o -> "Account".equals(o.recurso)).map(o -> o.operationId).sorted().collect(Collectors.toList());
-        assertEquals(List.of("createAccountCompany", "createAccountCompanyApiKey", "listAccountCompanies", "listAccountCompanyApiKeys", "listAccountDianDocuments",
-                "listAccountRadianEvents", "listAccountRequests", "retrieveAccount", "retrieveAccountCompany", "revokeAccountCompanyApiKey"), ops);
+        assertEquals(List.of("createAccountCompany", "createAccountCompanyApiKey", "deleteAccountCompany", "listAccountCompanies", "listAccountCompanyApiKeys", "listAccountDianDocuments",
+                "listAccountRadianEvents", "listAccountRequests", "previewAccountCompanyDeletion", "retrieveAccount", "retrieveAccountCompany", "revokeAccountCompanyApiKey"), ops);
         for (String op : ops) {
             boolean hay = false;
             for (java.lang.reflect.Method m : t.account().getClass().getMethods()) hay |= m.getName().equals(op);

@@ -32,6 +32,8 @@ import si.trevol.generado.model.AccountApiKeyInput;
 import si.trevol.generado.model.AccountApiKeyList;
 import si.trevol.generado.model.AccountApiKeyRevocation;
 import si.trevol.generado.model.AccountCompany;
+import si.trevol.generado.model.AccountCompanyDeletion;
+import si.trevol.generado.model.AccountCompanyDeletionPreview;
 import si.trevol.generado.model.AccountCompanyInput;
 import si.trevol.generado.model.AccountCompanyList;
 import si.trevol.generado.model.AccountDianDocumentList;
@@ -270,7 +272,7 @@ public class AccountApi {
 
     /**
      * Reservar una empresa
-     * Reserva una empresa nueva en tu cuenta: responde 201 con ella en &#x60;pending&#x60;. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en &#x60;onboarding_url&#x60;: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (&#x60;tva_live_…&#x60;; con una &#x60;tva_test_…&#x60;, 403 con &#x60;reason: live_mode_required&#x60;) que tenga &#x60;companies:write&#x60;; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con &#x60;required_permission: companies:write&#x60;). Con &#x60;Idempotency-Key&#x60; (opcional; 7 días; la comparten las llaves de la cuenta en el mismo ambiente), repetirla devuelve la misma respuesta (201 o 409) con &#x60;Idempotent-Replayed: true&#x60;. Si el NIT ya está en tu cuenta: 409 &#x60;company_exists&#x60; con la empresa en &#x60;company&#x60;. Tope: 20 altas por hora y 100 por día por cuenta (429 &#x60;company_limit_reached&#x60;, con &#x60;limit&#x60; y &#x60;retry_after&#x60;).
+     * Reserva una empresa nueva en tu cuenta: responde 201 con ella en &#x60;pending&#x60;. La vinculación con la DIAN (MUISCA, certificado, set de pruebas) la termina la empresa en la app, en &#x60;onboarding_url&#x60;: la API no recibe certificados, contraseñas, PIN ni tokens (un campo así es 422) y no consulta a la DIAN. Solo con una llave de producción (&#x60;tva_live_…&#x60;; con una &#x60;tva_test_…&#x60;, 403 con &#x60;reason: live_mode_required&#x60;) que tenga &#x60;companies:write&#x60;; ese permiso solo lo tiene una llave que alcanza todas las empresas de la cuenta (una con alcance de lista recibe 403 con &#x60;required_permission: companies:write&#x60;). Con &#x60;Idempotency-Key&#x60; (opcional; 7 días; la comparten las llaves de la cuenta en el mismo ambiente), repetirla devuelve la misma respuesta (201 o 409) con &#x60;Idempotent-Replayed: true&#x60;. Si el NIT ya está en tu cuenta: 409 &#x60;company_exists&#x60; con la empresa en &#x60;company&#x60;. Si es el NIT de una empresa que se eliminó de la cuenta y quedó archivada, responde 201 con el mismo &#x60;id&#x60; que tenía: vuelve con su historial, en &#x60;pending&#x60;, y hay que vincularla de nuevo con la DIAN (una que se borró del todo se reserva como nueva, con otro &#x60;id&#x60;). Usa una &#x60;Idempotency-Key&#x60; nueva. Recién eliminada, puede responder 409 &#x60;company_busy&#x60; (reintentable) unos minutos. Tope: 20 altas por hora y 100 por día por cuenta (429 &#x60;company_limit_reached&#x60;, con &#x60;limit&#x60; y &#x60;retry_after&#x60;).
      * @param accountCompanyInput  (required)
      * @return APIcreateAccountCompanyRequest
      * @http.response.details
@@ -509,6 +511,229 @@ public class AccountApi {
      */
     public APIcreateAccountCompanyApiKeyRequest createAccountCompanyApiKey(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull AccountApiKeyInput accountApiKeyInput) {
         return new APIcreateAccountCompanyApiKeyRequest(id, accountApiKeyInput);
+    }
+    private okhttp3.Call deleteAccountCompanyCall(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull String nit, @javax.annotation.Nullable String expectedOutcome, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/account/companies/{id}"
+            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (nit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("nit", nit));
+        }
+
+        if (expectedOutcome != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("expected_outcome", expectedOutcome));
+        }
+
+        final String[] localVarAccepts = {
+            "application/problem+json",
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "llave" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteAccountCompanyValidateBeforeCall(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull String nit, @javax.annotation.Nullable String expectedOutcome, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling deleteAccountCompany(Async)");
+        }
+
+        // verify the required parameter 'nit' is set
+        if (nit == null) {
+            throw new ApiException("Missing the required parameter 'nit' when calling deleteAccountCompany(Async)");
+        }
+
+        return deleteAccountCompanyCall(id, nit, expectedOutcome, _callback);
+
+    }
+
+
+    private ApiResponse<AccountCompanyDeletion> deleteAccountCompanyWithHttpInfo(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull String nit, @javax.annotation.Nullable String expectedOutcome) throws ApiException {
+        okhttp3.Call localVarCall = deleteAccountCompanyValidateBeforeCall(id, nit, expectedOutcome, null);
+        Type localVarReturnType = new TypeToken<AccountCompanyDeletion>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call deleteAccountCompanyAsync(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull String nit, @javax.annotation.Nullable String expectedOutcome, final ApiCallback<AccountCompanyDeletion> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteAccountCompanyValidateBeforeCall(id, nit, expectedOutcome, _callback);
+        Type localVarReturnType = new TypeToken<AccountCompanyDeletion>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIdeleteAccountCompanyRequest {
+        @javax.annotation.Nonnull
+        private final String id;
+        @javax.annotation.Nonnull
+        private final String nit;
+        @javax.annotation.Nullable
+        private String expectedOutcome;
+
+        private APIdeleteAccountCompanyRequest(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull String nit) {
+            this.id = id;
+            this.nit = nit;
+        }
+
+        /**
+         * Set expectedOutcome
+         * @param expectedOutcome El &#x60;outcome&#x60; que viste en la vista previa. Si ya no es ese, no se elimina nada. (optional)
+         * @return APIdeleteAccountCompanyRequest
+         */
+        public APIdeleteAccountCompanyRequest expectedOutcome(@javax.annotation.Nullable String expectedOutcome) {
+            this.expectedOutcome = expectedOutcome;
+            return this;
+        }
+
+        /**
+         * Build call for deleteAccountCompany
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 200 </td><td> La empresa eliminada (igual al repetirla) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Retry-After -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return deleteAccountCompanyCall(id, nit, expectedOutcome, _callback);
+        }
+
+        /**
+         * Execute deleteAccountCompany request
+         * @return AccountCompanyDeletion
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 200 </td><td> La empresa eliminada (igual al repetirla) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Retry-After -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+         </table>
+         */
+        public AccountCompanyDeletion execute() throws ApiException {
+            ApiResponse<AccountCompanyDeletion> localVarResp = deleteAccountCompanyWithHttpInfo(id, nit, expectedOutcome);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute deleteAccountCompany request with HTTP info returned
+         * @return ApiResponse&lt;AccountCompanyDeletion&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 200 </td><td> La empresa eliminada (igual al repetirla) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Retry-After -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+         </table>
+         */
+        public ApiResponse<AccountCompanyDeletion> executeWithHttpInfo() throws ApiException {
+            return deleteAccountCompanyWithHttpInfo(id, nit, expectedOutcome);
+        }
+
+        /**
+         * Execute deleteAccountCompany request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 200 </td><td> La empresa eliminada (igual al repetirla) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Retry-After -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AccountCompanyDeletion> _callback) throws ApiException {
+            return deleteAccountCompanyAsync(id, nit, expectedOutcome, _callback);
+        }
+    }
+
+    /**
+     * Eliminar una empresa
+     * Elimina una empresa de tu cuenta. Trevol decide el resultado: &#x60;deleted&#x60; si no hay nada que conservar (se borra todo, sin vuelta atrás) o &#x60;archived&#x60; si emitió documentos en producción o tiene otro historial (deja de estar disponible en Trevol, pero se conservan sus documentos, XML, PDF, consecutivos y cobros). En los dos casos dejan de servir de inmediato sus llaves, webhooks y conexiones, y se destruyen su certificado y sus credenciales. No cambia nada en la DIAN (el software y los rangos de numeración siguen allá) ni en el saldo de la cuenta. Confírmalo con su NIT en &#x60;nit&#x60;; con &#x60;expected_outcome&#x60;, si el resultado sería otro responde 409 &#x60;deletion_outcome_changed&#x60; y no elimina nada. Con documentos en envío o trámites en curso, 409 &#x60;company_busy&#x60; (reintentable); uno que quedó con error no lo impide: se conserva como está, con su cobro apartado. Es idempotente: repetirla responde lo mismo, sin &#x60;Idempotency-Key&#x60;. Para recuperar una &#x60;archived&#x60;, vuelve a agregar su NIT con &#x60;POST /v1/account/companies&#x60; y vincúlala de nuevo. Solo con una llave de producción (&#x60;tva_live_…&#x60;) con &#x60;companies:delete&#x60;, un permiso que ningún otro incluye, y cuya persona responsable sea titular de la cuenta. Tope: 20 empresas eliminadas por hora por llave (429 con &#x60;limit: company_deletions&#x60;); los intentos que no eliminan nada no cuentan.
+     * @param id El &#x60;com_…&#x60; de la empresa. (required)
+     * @param nit El NIT de la empresa, sin DV ni puntos, para confirmar. (required)
+     * @return APIdeleteAccountCompanyRequest
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 200 </td><td> La empresa eliminada (igual al repetirla) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 409 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Retry-After -  <br>  </td></tr>
+        <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+     </table>
+     */
+    public APIdeleteAccountCompanyRequest deleteAccountCompany(@javax.annotation.Nonnull String id, @javax.annotation.Nonnull String nit) {
+        return new APIdeleteAccountCompanyRequest(id, nit);
     }
     private okhttp3.Call listAccountCompaniesCall(@javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String startingAfter, @javax.annotation.Nullable String status, @javax.annotation.Nullable String nit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
@@ -1830,6 +2055,195 @@ public class AccountApi {
      */
     public APIlistAccountRequestsRequest listAccountRequests() {
         return new APIlistAccountRequestsRequest();
+    }
+    private okhttp3.Call previewAccountCompanyDeletionCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/account/companies/{id}/deletion"
+            .replace("{" + "id" + "}", localVarApiClient.escapeString(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/problem+json",
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "llave" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call previewAccountCompanyDeletionValidateBeforeCall(@javax.annotation.Nonnull String id, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'id' is set
+        if (id == null) {
+            throw new ApiException("Missing the required parameter 'id' when calling previewAccountCompanyDeletion(Async)");
+        }
+
+        return previewAccountCompanyDeletionCall(id, _callback);
+
+    }
+
+
+    private ApiResponse<AccountCompanyDeletionPreview> previewAccountCompanyDeletionWithHttpInfo(@javax.annotation.Nonnull String id) throws ApiException {
+        okhttp3.Call localVarCall = previewAccountCompanyDeletionValidateBeforeCall(id, null);
+        Type localVarReturnType = new TypeToken<AccountCompanyDeletionPreview>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call previewAccountCompanyDeletionAsync(@javax.annotation.Nonnull String id, final ApiCallback<AccountCompanyDeletionPreview> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = previewAccountCompanyDeletionValidateBeforeCall(id, _callback);
+        Type localVarReturnType = new TypeToken<AccountCompanyDeletionPreview>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIpreviewAccountCompanyDeletionRequest {
+        @javax.annotation.Nonnull
+        private final String id;
+
+        private APIpreviewAccountCompanyDeletionRequest(@javax.annotation.Nonnull String id) {
+            this.id = id;
+        }
+
+        /**
+         * Build call for previewAccountCompanyDeletion
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 200 </td><td> Lo que pasaría ahora </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Retry-After -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return previewAccountCompanyDeletionCall(id, _callback);
+        }
+
+        /**
+         * Execute previewAccountCompanyDeletion request
+         * @return AccountCompanyDeletionPreview
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 200 </td><td> Lo que pasaría ahora </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Retry-After -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+         </table>
+         */
+        public AccountCompanyDeletionPreview execute() throws ApiException {
+            ApiResponse<AccountCompanyDeletionPreview> localVarResp = previewAccountCompanyDeletionWithHttpInfo(id);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute previewAccountCompanyDeletion request with HTTP info returned
+         * @return ApiResponse&lt;AccountCompanyDeletionPreview&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 200 </td><td> Lo que pasaría ahora </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Retry-After -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+         </table>
+         */
+        public ApiResponse<AccountCompanyDeletionPreview> executeWithHttpInfo() throws ApiException {
+            return previewAccountCompanyDeletionWithHttpInfo(id);
+        }
+
+        /**
+         * Execute previewAccountCompanyDeletion request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table border="1">
+       <caption>Response Details</caption>
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 200 </td><td> Lo que pasaría ahora </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+            <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Retry-After -  <br>  </td></tr>
+            <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AccountCompanyDeletionPreview> _callback) throws ApiException {
+            return previewAccountCompanyDeletionAsync(id, _callback);
+        }
+    }
+
+    /**
+     * Qué pasaría al eliminar una empresa
+     * La vista previa de &#x60;DELETE /v1/account/companies/{id}&#x60;: si la empresa se borraría del todo (&#x60;outcome: deleted&#x60;) o si saldría de Trevol conservando su historial (&#x60;outcome: archived&#x60;), por qué (&#x60;reasons&#x60;) y qué hay que esperar antes (&#x60;blockers&#x60;). No cambia nada, y el resultado se vuelve a decidir al eliminar. Solo con una llave de producción (&#x60;tva_live_…&#x60;) con &#x60;companies:delete&#x60;, un permiso que ningún otro incluye, y cuya persona responsable sea titular de la cuenta.
+     * @param id El &#x60;com_…&#x60; de la empresa. (required)
+     * @return APIpreviewAccountCompanyDeletionRequest
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 401 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 200 </td><td> Lo que pasaría ahora </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 403 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 404 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 422 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+        <tr><td> 429 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  * Retry-After -  <br>  </td></tr>
+        <tr><td> 0 </td><td> Error (application/problem+json) </td><td>  * Request-Id -  <br>  * Trevol-Version -  <br>  </td></tr>
+     </table>
+     */
+    public APIpreviewAccountCompanyDeletionRequest previewAccountCompanyDeletion(@javax.annotation.Nonnull String id) {
+        return new APIpreviewAccountCompanyDeletionRequest(id);
     }
     private okhttp3.Call retrieveAccountCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;

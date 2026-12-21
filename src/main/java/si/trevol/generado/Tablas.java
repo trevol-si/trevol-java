@@ -7,7 +7,7 @@ import java.util.Map;
 public final class Tablas {
     private Tablas() {}
 
-    public static final String VERSION = "0.8.0";
+    public static final String VERSION = "0.9.0";
     public static final String API_VERSION = "2026-11-28";
 
     /** Una operación de la API. reintento: «seguro» (GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez) o «solo_429». binario: «pdf», «xml», «zip», «csv» (los reportes: CSV o Excel), «png» (el logo de la empresa) o null. */
@@ -76,6 +76,7 @@ public final class Tablas {
         new Operacion("createSupportDocumentAdjustment", "POST", "/support_document_adjustments", "SupportDocumentAdjustments", true, "seguro", null, "api_o_administracion"),
         new Operacion("createWebhookEndpoint", "POST", "/webhook_endpoints", "WebhookEndpoints", false, "solo_429", null, "api_o_administracion"),
         new Operacion("deactivatePaperNumberingRange", "POST", "/paper_numbering_ranges/{id}/deactivate", "PaperNumberingRanges", false, "solo_429", null, "api_o_administracion"),
+        new Operacion("deleteAccountCompany", "DELETE", "/account/companies/{id}", "Account", false, "solo_429", null, "administracion"),
         new Operacion("deleteCompanyLogo", "DELETE", "/company/logo", "CompanySettings", false, "solo_429", null, "api_o_administracion"),
         new Operacion("deleteWebhookEndpoint", "DELETE", "/webhook_endpoints/{id}", "WebhookEndpoints", false, "solo_429", null, "api_o_administracion"),
         new Operacion("downloadCreditNoteDianResponse", "GET", "/credit_notes/{id}/dian_response", "CreditNotes", false, "seguro", "xml", "api_o_administracion"),
@@ -150,6 +151,7 @@ public final class Tablas {
         new Operacion("listWebhookEndpointDeliveries", "GET", "/webhook_endpoints/{id}/deliveries", "WebhookEndpoints", false, "seguro", null, "api_o_administracion"),
         new Operacion("listWebhookEndpoints", "GET", "/webhook_endpoints", "WebhookEndpoints", false, "seguro", null, "api_o_administracion"),
         new Operacion("markNumberingRequestSubmitted", "POST", "/numbering_requests/{id}/submitted", "NumberingRequests", false, "solo_429", null, "api_o_administracion"),
+        new Operacion("previewAccountCompanyDeletion", "GET", "/account/companies/{id}/deletion", "Account", false, "seguro", null, "administracion"),
         new Operacion("previewCreditNote", "POST", "/credit_notes/preview", "CreditNotes", false, "seguro", null, "api_o_administracion"),
         new Operacion("previewDebitNote", "POST", "/debit_notes/preview", "DebitNotes", false, "seguro", null, "api_o_administracion"),
         new Operacion("previewEquivalentDocument", "POST", "/equivalent_documents/preview", "EquivalentDocuments", false, "seguro", null, "api_o_administracion"),
@@ -252,6 +254,7 @@ public final class Tablas {
         Map.entry("duplicate_customer", "ConflictError"),
         Map.entry("duplicate_product", "ConflictError"),
         Map.entry("company_busy", "ConflictError"),
+        Map.entry("deletion_outcome_changed", "ConflictError"),
         Map.entry("confirmation_required", "ConflictError"),
         Map.entry("numbering_request_in_progress", "ConflictError"),
         Map.entry("range_protected", "ConflictError"),

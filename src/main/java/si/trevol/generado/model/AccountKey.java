@@ -187,7 +187,7 @@ public class AccountKey {
   }
 
   /**
-   * &#x60;companies:read&#x60; (ver las empresas y sus llaves), &#x60;companies:write&#x60; (reservar empresas), &#x60;keys:write&#x60; (crear y revocar llaves de empresa), &#x60;documents:read&#x60; (leer documentos y eventos), &#x60;documents:write&#x60; (emitir; incluye &#x60;documents:read&#x60;) y &#x60;customers:read&#x60; (los datos personales de los clientes).
+   * &#x60;companies:read&#x60; (ver las empresas y sus llaves), &#x60;companies:write&#x60; (reservar empresas), &#x60;companies:delete&#x60; (eliminar empresas; ningún otro permiso lo incluye), &#x60;keys:write&#x60; (crear y revocar llaves de empresa), &#x60;documents:read&#x60; (leer documentos y eventos), &#x60;documents:write&#x60; (emitir; incluye &#x60;documents:read&#x60;) y &#x60;customers:read&#x60; (los datos personales de los clientes).
    * @return permissions
    */
   @javax.annotation.Nullable
