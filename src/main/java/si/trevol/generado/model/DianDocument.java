@@ -505,7 +505,7 @@ public class DianDocument {
   }
 
   /**
-   * Si se le puede pedir a la DIAN el PDF oficial del documento con POST /v1/dian_documents/{id}/pdf: solo en producción, con CUFE y verificado por la DIAN. En lo emitido, además, si la llave tiene el permiso customers:read.
+   * Si se le puede pedir a la DIAN el PDF oficial del documento con POST /v1/dian_documents/{id}/pdf: con CUFE y verificado por la DIAN. En lo emitido, además, si la llave tiene el permiso customers:read.
    * @return pdfAvailable
    */
   @javax.annotation.Nullable

@@ -167,7 +167,7 @@ public class DianSync {
   }
 
   /**
-   * Valores conocidos: &#x60;live&#x60;.
+   * Valores conocidos: &#x60;live&#x60;, &#x60;test&#x60;.
    * @return environment
    */
   @javax.annotation.Nullable

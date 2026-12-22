@@ -476,7 +476,7 @@ public class DianDocumentEventData {
   }
 
   /**
-   * Si se le puede pedir el PDF oficial de la DIAN con POST /v1/dian_documents/{id}/pdf (además, solo en producción).
+   * Si se le puede pedir el PDF oficial de la DIAN con POST /v1/dian_documents/{id}/pdf.
    * @return pdfAvailable
    */
   @javax.annotation.Nullable
