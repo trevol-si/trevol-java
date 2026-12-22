@@ -322,7 +322,7 @@ public class AccountApiKey {
   }
 
   /**
-   * Los primeros 14 caracteres del token (&#x60;tvl_test_ab12c&#x60;), para reconocerla.
+   * Los primeros caracteres del token (&#x60;tvl_test_ab12c&#x60;), para reconocerla.
    * @return prefix
    */
   @javax.annotation.Nullable

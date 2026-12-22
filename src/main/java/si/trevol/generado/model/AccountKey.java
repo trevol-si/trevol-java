@@ -141,7 +141,7 @@ public class AccountKey {
   }
 
   /**
-   * Los primeros 14 caracteres del token (&#x60;tva_live_ab12c&#x60;), para reconocerla.
+   * Los primeros caracteres del token (&#x60;tva_live_ab12c&#x60;), para reconocerla.
    * @return prefix
    */
   @javax.annotation.Nullable
