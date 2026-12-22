@@ -48,7 +48,7 @@ import java.util.Set;
 import si.trevol.generado.JSON;
 
 /**
- * &#x60;numbering.expiring&#x60; (solo producción): la resolución vence en 30 y en 7 días.
+ * &#x60;numbering.expiring&#x60;: la resolución vence en 30 y en 7 días.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class NumberingExpiringEventData {

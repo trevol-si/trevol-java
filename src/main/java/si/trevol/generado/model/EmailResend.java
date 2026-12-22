@@ -190,7 +190,7 @@ public class EmailResend {
   }
 
   /**
-   * &#x60;customer&#x60;: el correo del comprador; &#x60;custom&#x60;: las direcciones de &#x60;to&#x60;; &#x60;issuer&#x60;: quien emitió (habilitación). Valores conocidos: &#x60;custom&#x60;, &#x60;customer&#x60;, &#x60;issuer&#x60;.
+   * &#x60;customer&#x60;: el correo del comprador; &#x60;custom&#x60;: las direcciones de &#x60;to&#x60;; &#x60;issuer&#x60;: quien emitió (solo en reenvíos de pruebas de antes de diciembre de 2026). Valores conocidos: &#x60;custom&#x60;, &#x60;customer&#x60;, &#x60;issuer&#x60;.
    * @return recipient
    */
   @javax.annotation.Nullable

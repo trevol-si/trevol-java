@@ -49,7 +49,7 @@ import java.util.Set;
 import si.trevol.generado.JSON;
 
 /**
- * Una numeración de talonario o de papel registrada (solo producción).
+ * Una numeración de talonario o de papel registrada en el ambiente de la llave.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class PaperNumberingRange {
@@ -170,7 +170,7 @@ public class PaperNumberingRange {
   }
 
   /**
-   * Valores conocidos: &#x60;live&#x60;.
+   * Valores conocidos: &#x60;test&#x60;, &#x60;live&#x60;.
    * @return environment
    */
   @javax.annotation.Nullable
@@ -360,7 +360,7 @@ public class PaperNumberingRange {
   }
 
   /**
-   * true si la última lectura del portal de la DIAN trae un rango con ese prefijo y ese número de resolución. Solo informativo.
+   * true si la última lectura del portal de la DIAN trae un rango con ese prefijo y ese número de resolución. Solo informativo; en habilitación, siempre false.
    * @return verifiedInPortal
    */
   @javax.annotation.Nullable

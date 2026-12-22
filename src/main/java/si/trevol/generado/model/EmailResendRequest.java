@@ -75,7 +75,7 @@ public class EmailResendRequest {
   }
 
   /**
-   * Opcional. A quién reenviarlo en vez del comprador (1 a 3 direcciones en ASCII; un correo por destinatario; las repetidas, también si solo cambian mayúsculas, se juntan). Solo en producción y con el permiso &#x60;customers:read&#x60;.
+   * Opcional. A quién reenviarlo en vez del comprador (1 a 3 direcciones en ASCII; un correo por destinatario; las repetidas, también si solo cambian mayúsculas, se juntan). Solo con el permiso &#x60;customers:read&#x60;. En habilitación el asunto lleva «[PRUEBA – sin validez legal]».
    * @return to
    */
   @javax.annotation.Nullable

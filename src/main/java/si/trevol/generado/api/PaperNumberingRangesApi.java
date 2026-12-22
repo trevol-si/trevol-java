@@ -255,7 +255,7 @@ public class PaperNumberingRangesApi {
 
     /**
      * Registrar una numeración de talonario o de papel
-     * Registra la numeración de talonario o de papel que autorizó la DIAN, con lo que dice la autorización. Con ella, la factura de papel (03) de producción encuentra su numeración por el prefijo del papel. No se cruza con otra del mismo prefijo; a lo sumo 20 vigentes. Solo producción, llave de escritura e &#x60;Idempotency-Key&#x60;.
+     * Registra la numeración de talonario o de papel que autorizó la DIAN, con lo que dice la autorización. Con ella, la factura de papel (03) encuentra su numeración por el prefijo del papel. No se cruza con otra del mismo prefijo; a lo sumo 20 vigentes. Con una llave de pruebas se registra en habilitación; ahí la 03 también acepta la numeración de pruebas sin registrar nada. Llave de escritura e &#x60;Idempotency-Key&#x60;.
      * @param paperNumberingRangeInput  (required)
      * @return APIcreatePaperNumberingRangeRequest
      * @http.response.details
@@ -587,7 +587,7 @@ public class PaperNumberingRangesApi {
 
     /**
      * Las numeraciones de talonario registradas
-     * Las numeraciones de talonario registradas (también las retiradas con facturas). Solo producción: con una llave de pruebas, vacía.
+     * Las numeraciones de talonario registradas (también las retiradas con facturas), en el ambiente de la llave.
      * @return APIlistPaperNumberingRangesRequest
      * @http.response.details
      <table border="1">

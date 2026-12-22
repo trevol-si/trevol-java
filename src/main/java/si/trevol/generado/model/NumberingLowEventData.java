@@ -47,7 +47,7 @@ import java.util.Set;
 import si.trevol.generado.JSON;
 
 /**
- * &#x60;numbering.low&#x60; (solo producción): a la resolución le quedan pocos números (10 % del rango, y otra vez con 10 números).
+ * &#x60;numbering.low&#x60;: a la resolución le quedan pocos números (10 % del rango, y otra vez con 10 números).
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class NumberingLowEventData {
