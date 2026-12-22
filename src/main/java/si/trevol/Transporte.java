@@ -138,7 +138,7 @@ public final class Transporte implements Interceptor {
     static final String CABECERA_ENTORNO = "Trevol-Environment";
     static final String SIN_EMPRESA = "Con una llave de administración (tva_…), cada petición a una empresa necesita su id: pásalo al crear el cliente "
             + "(Trevol.builder().company(\"com_…\")) o usa trevol.withCompany(\"com_…\"). Las operaciones de trevol.account() no lo necesitan.";
-    static final String SOLO_ADMINISTRACION = "Las operaciones de trevol.account() piden una llave de administración (tva_test_… o tva_live_…); "
+    static final String SOLO_ADMINISTRACION = "Las operaciones de trevol.account() piden una llave de administración (tva_…); "
             + "una llave tvl_ es de una sola empresa. La crea el titular de la cuenta en https://platform.trevol.si/administracion.";
 
     private final String llave;

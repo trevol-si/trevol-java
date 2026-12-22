@@ -72,9 +72,22 @@ class ClienteTest {
     }
 
     @Test
+    void losPrefijosNuevosDanElMismoEnvironmentDeSiempre() {
+        String h = "a1".repeat(32);
+        for (String[] c : new String[][] {{"tvl_hab_", "TEST", "API"}, {"tvl_prod_", "LIVE", "API"}, {"tva_hab_", "TEST", "ACCOUNT"}, {"tva_prod_", "LIVE", "ACCOUNT"}}) {
+            Trevol t = Trevol.builder().apiKey(c[0] + h).build();
+            assertEquals(Trevol.Environment.valueOf(c[1]), t.environment(), c[0]);
+            assertEquals(Trevol.KeyType.valueOf(c[2]), t.keyType(), c[0]);
+            Trevol.Environment otro = t.environment() == Trevol.Environment.TEST ? Trevol.Environment.LIVE : Trevol.Environment.TEST;
+            ConfigurationException e = assertThrows(ConfigurationException.class, () -> Trevol.builder().apiKey(c[0] + h).environment(otro).build());
+            assertTrue(e.getMessage().contains("(" + c[0] + " = ") && !e.getMessage().contains("a1a1"), e.getMessage());
+        }
+    }
+
+    @Test
     void malFormadaEsConfigurationExceptionSinRedYSinLaLlaveEnElMensaje() {
         String a = "a1".repeat(32);
-        List<String> malas = new ArrayList<>(List.of("tvl_test_abc", "tvl_prod_" + a, "sk_live_" + a, "tvl_test_" + "A1".repeat(32), "tvl_test_" + "a1".repeat(33), "tvl_test_" + "zz".repeat(32)));
+        List<String> malas = new ArrayList<>(List.of("tvl_test_abc", "tvl_dev_" + a, "sk_live_" + a, "tvl_test_" + "A1".repeat(32), "tvl_test_" + "a1".repeat(33), "tvl_test_" + "zz".repeat(32)));
         for (String mala : malas) {
             ConfigurationException e = assertThrows(ConfigurationException.class, () -> Trevol.builder().apiKey(mala).build());
             assertFalse(e.getMessage().contains(mala) || e.toString().contains(mala));

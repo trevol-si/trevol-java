@@ -53,7 +53,7 @@ import si.trevol.generado.api.PdfTemplatesApi;
  * Trevol trevol = Trevol.builder().apiKey(System.getenv("TREVOL_API_KEY")).build(); // tvl_test_… → trevol.environment() == TEST
  * }</pre>
  *
- * <p>Con una llave de administración ({@code tva_test_…} o {@code tva_live_…}), {@code account()} trae las operaciones de la cuenta y las
+ * <p>Con una llave de administración ({@code tva_hab_…} o {@code tva_prod_…}; antes {@code tva_test_…} y {@code tva_live_…}), {@code account()} trae las operaciones de la cuenta y las
  * rutas de una empresa piden su id: {@code Trevol.builder().apiKey(llave).company("com_…")} o, por empresa, {@code trevol.withCompany("com_…")}.
  *
  * <p>Cada operación se arma por pasos y se ejecuta con {@code execute()}: {@code trevol.invoices().createInvoice(entrada).idempotencyKey("VENTA-1").execute()}.
@@ -64,7 +64,8 @@ public final class Trevol {
     public static final String API_VERSION = Tablas.API_VERSION;
     public static final String BASE_URL = "https://api.trevol.si/v1";
 
-    /** {@code TEST} (llave tvl_test_ o tva_test_, habilitación de la DIAN) o {@code LIVE} (tvl_live_ o tva_live_, producción). */
+    /** {@code TEST} (llave tvl_hab_ o tva_hab_, antes tvl_test_ y tva_test_: habilitación de la DIAN) o {@code LIVE} (tvl_prod_ o tva_prod_, antes
+     * tvl_live_ y tva_live_: producción). */
     public enum Environment {
         TEST, LIVE;
 
@@ -131,9 +132,9 @@ public final class Trevol {
         this.environment = datos.entorno;
         this.keyType = datos.tipo;
         if (b.environment != null && b.environment != environment) {
-            String prefijo = keyType == KeyType.ACCOUNT ? "tva_" : "tvl_";
+            String limpia = llave.trim();
             throw new ConfigurationException("Pediste el entorno «" + b.environment + "» pero la llave es de «" + environment + "» ("
-                    + prefijo + (environment == Environment.TEST ? "test_ = habilitación" : "live_ = producción") + ").");
+                    + limpia.substring(0, limpia.length() - 64) + (environment == Environment.TEST ? " = habilitación" : " = producción") + ").");
         }
         this.company = b.company == null ? null : empresaValida(keyType, b.company);
         if (b.maxRetries < 0) throw new ConfigurationException("maxRetries no puede ser negativo.");
@@ -278,7 +279,7 @@ public final class Trevol {
     public ApiClient apiClient() { return apiClient; }
 
     /**
-     * Las operaciones de {@code /v1/account}: solo con una llave de administración ({@code tva_test_…} o {@code tva_live_…}); con una
+     * Las operaciones de {@code /v1/account}: solo con una llave de administración ({@code tva_hab_…} o {@code tva_prod_…}; antes {@code tva_test_…} y {@code tva_live_…}); con una
      * {@code tvl_}, cada una es una {@link ConfigurationException} antes de llamar.
      */
     public AccountApi account() { return account; }
@@ -346,7 +347,8 @@ public final class Trevol {
 
         private Builder() {}
 
-        /** {@code tvl_test_…} o {@code tvl_live_…} (de una empresa), o {@code tva_test_…} o {@code tva_live_…} (de administración); si falta se lee {@code TREVOL_API_KEY}. */
+        /** {@code tvl_hab_…} o {@code tvl_prod_…} (de una empresa), o {@code tva_hab_…} o {@code tva_prod_…} (de administración); las de antes,
+         * {@code _test_} y {@code _live_}, siguen sirviendo; si falta se lee {@code TREVOL_API_KEY}. */
         public Builder apiKey(String apiKey) { this.apiKey = apiKey; return this; }
         /** El valor de {@code Trevol-Version} en cada petición (por defecto {@link #API_VERSION}). */
         public Builder apiVersion(String apiVersion) { this.apiVersion = apiVersion; return this; }

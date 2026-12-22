@@ -95,7 +95,7 @@ class AdministracionTest {
 
     @Test
     void unaTvaMalFormadaEsConfigurationExceptionSinLaLlaveEnElMensaje() {
-        List<String> malas = List.of("tva_test_abc", "tva_prod_" + HEX_TVA, "tva_" + HEX_TVA, "tvx_test_" + HEX_TVA, "TVA_TEST_" + HEX_TVA,
+        List<String> malas = List.of("tva_test_abc", "tva_dev_" + HEX_TVA, "tva_" + HEX_TVA, "tvx_test_" + HEX_TVA, "TVA_TEST_" + HEX_TVA,
                 "tva_test_" + "C3".repeat(32), "tva_test_" + HEX_TVA + "c3", "tva_live_" + "zz".repeat(32), "tva_test_" + HEX_TVA.substring(2));
         for (String mala : malas) {
             ConfigurationException e = assertThrows(ConfigurationException.class, () -> Trevol.builder().apiKey(mala).build(), mala);
@@ -253,7 +253,7 @@ class AdministracionTest {
             assertEquals(12, Tablas.OPERACIONES.stream().filter(o -> "administracion".equals(o.llave)).count());
             for (var llamada : llamadas) {
                 ConfigurationException e = assertThrows(ConfigurationException.class, llamada);
-                assertTrue(e.getMessage().contains("tva_test_") && e.getMessage().contains("tvl_"), e.getMessage());
+                assertTrue(e.getMessage().contains("(tva_…)") && e.getMessage().contains("tvl_"), e.getMessage());
                 assertFalse(e.getMessage().contains("a1".repeat(32)), e.getMessage());
             }
             // Con paginate tampoco: la primera página ya falla sin red.
